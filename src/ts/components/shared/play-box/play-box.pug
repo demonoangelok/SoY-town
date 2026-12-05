@@ -49,8 +49,8 @@
 		button.dropdown-item(*ngFor="let s of servers" (click)="server = s; playButton.focus()")
 			div
 				.float-right(style="position: relative;")
-					.text-unsafe(*ngIf="s.не в сети") #[span.sr-only server] не в сети
-					.text-muted(*ngIf="!s.не в сети") в сети #[span.sr-only players] ({{s.в сети}})
+					.text-unsafe(*ngIf="s.offline") #[span.sr-only server] не в сети
+					.text-muted(*ngIf="!s.offline") в сети #[span.sr-only players] ({{s.online}})
 				.flag.mr-2(*ngFor="let f of s.countryFlags" [ngClass]="'flag-' + f")
 				fa-icon.text-muted.mr-2(*ngIf="!hasFlag(s)" [icon]="getIcon(s)" size="lg")
 				strong {{s.name}}
@@ -66,15 +66,15 @@
 	| Тестовый сервер: здесь можно попробовать экспериментальные и незаконченные функции.
 	| Помни, что всё это может измениться.
 
-.form-group(*ngIf="server?.не в сети")
+.form-group(*ngIf="server?.offline")
 	.alert.alert-info(role="alert")
 		| Selected server is не в сети, try again later
 
-.form-group(*ngIf="не в сети")
+.form-group(*ngIf="offline")
 	.alert.alert-info(role="alert")
 		| Server is не в сети, try again later
 
-.form-group(*ngIf="protectionError && !не в сети")
+.form-group(*ngIf="protectionError && !offline")
 	.alert.alert-info(role="alert")
 		| Ошибка Cloudflare, #[button.btn.btn-sm.btn-outline-default((click)="перезагрузить()") перезагрузить] to continue.
 
@@ -89,7 +89,7 @@
 		| Твой браузер устарел, из-за этого SoY Town может работать с ошибками.
 		| Убедись, что установлена последняя версия браузера.
 
-.form-group(*ngIf="invalidVersion && !не в сети")
+.form-group(*ngIf="invalidVersion && !offline")
 	.alert.alert-danger(role="alert")
 		| Версия игры устарела, #[button.btn.btn-sm.btn-outline-default((click)="перезагрузить()") перезагрузить] чтобы продолжить игру.
 
