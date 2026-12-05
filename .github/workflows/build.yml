@@ -45,3 +45,29 @@ jobs:
 
       - name: Run JavaScript tests
         run: yarn test-js
+
+  windows-build:
+    name: Check Windows compatibility
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository and game assets
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Enable Yarn
+        run: corepack enable
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Prepare local build configuration
+        run: Copy-Item config-template.json config.json
+
+      - name: Build SoY Town
+        run: yarn build --fast
