@@ -2,8 +2,8 @@
 	.pony-box-tags
 		.pony-box-tag(*ngIf="special" [ngClass]="specialClass")
 			| {{special}}
-		.pony-box-tag.tag-friend(*ngIf="isFriend(pony)")
-			| friend
+		.pony-box-tag.tag-друг(*ngIf="isFriend(pony)")
+			| друг
 	.pony-box-rect
 		.pony-box-name
 			| {{pony.name}}
@@ -18,45 +18,45 @@
 				.dropdown-menu(*dropdownMenu)
 					button.dropdown-item((click)="toggleIgnore()")
 						fa-icon.mr-2([icon]="ignoreIcon" [fixedWidth]="true")
-						| {{isIgnored(pony) ? 'Unignore player' : 'Ignore player'}}
+						| {{isIgnored(pony) ? 'Не игнорировать игрока' : 'Игнорировать игрока'}}
 						fa-icon.ml-1(*ngIf="isIgnored(pony)" [icon]="checkIcon")
 					button.dropdown-item((click)="hidePlayer(1)")
 						fa-icon.mr-2([icon]="hideIcon" [fixedWidth]="true")
-						| Hide player #[span.text-muted (24 hours)]
+						| Скрыть игрока #[span.text-muted (24 hours)]
 					button.dropdown-item((click)="hidePlayer(0)")
 						fa-icon.mr-2([icon]="hideIcon" [fixedWidth]="true")
-						| Hide player #[span.text-muted (permanent)]
+						| Скрыть игрока #[span.text-muted (permanent)]
 
 					.dropdown-divider
 					button.dropdown-item((click)="sendMessageTo()")
 						fa-icon.mr-2([icon]="messageIcon" [fixedWidth]="true")
-						| Send whisper
+						| Написать личное сообщение
 					button.dropdown-item(*ngIf="!isFriend(pony)" (click)="addFriend()")
 						fa-icon.mr-2.text-success([icon]="addFriendIcon" [fixedWidth]="true")
-						| Send friend request
+						| Send друг request
 					div(*ngIf="isFriend(pony)" style="position: relative;")
 						button.dropdown-item((click)="removingFriend = true; $event.stopPropagation()")
 							fa-icon.mr-2.text-danger([icon]="removeFriendIcon" [fixedWidth]="true")
-							| Remove from friends
+							| Remove from другs
 						.remove-confirmation.px-2.d-flex.justify-content-center(*ngIf="removingFriend")
 							button.btn.btn-sm.btn-outline-success.flex-grow-1((click)="removingFriend = false; $event.stopPropagation()")
-								| Cancel
+								| Отмена
 							button.btn.btn-sm.btn-outline-danger.flex-grow-1.ml-1((click)="removeFriend()")
-								| Confirm remove
+								| Подтвердить удаление
 
 					div(*ngIf="canInviteToSupporterServers")
-						h6.dropdown-header Supporter options
+						h6.dropdown-header Настройки поддержки
 						button.dropdown-item((click)="inviteToSupporterServers()")
 							fa-icon.mr-2.text-success([icon]="starIcon" [fixedWidth]="true")
-							| Invite to supporter servers
+							| Пригласить на серверы поддержки
 							fa-icon.ml-1(*ngIf="isInvitedToSupporterServers" [icon]="checkIcon")
 
 			.btn-group.btn-group-shadow(*ngIf="canInviteToParty || canRemoveFromParty || canPromoteToLeader")
-				button.btn.btn-xs.btn-default(*ngIf="canInviteToParty" (click)="inviteToParty()" tooltip="Invite to party")
+				button.btn.btn-xs.btn-default(*ngIf="canInviteToParty" (click)="inviteToParty()" tooltip="Пригласить в группу")
 					fa-icon([icon]="inviteIcon")
-				button.btn.btn-xs.btn-default(*ngIf="canRemoveFromParty" (click)="removeFromParty()" tooltip="Remove from party")
+				button.btn.btn-xs.btn-default(*ngIf="canRemoveFromParty" (click)="removeFromParty()" tooltip="Удалить из группы")
 					fa-icon([icon]="removeIcon")
-				button.btn.btn-xs.btn-default(*ngIf="canPromoteToLeader" (click)="promoteToLeader()" tooltip="Promote to leader")
+				button.btn.btn-xs.btn-default(*ngIf="canPromoteToLeader" (click)="promoteToLeader()" tooltip="Назначить лидером")
 					fa-icon([icon]="leaderIcon")
 			mod-box(*ngIf="isMod" [pony]="pony")
 
