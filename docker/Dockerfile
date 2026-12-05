@@ -18,14 +18,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Install npm dependencies (cached layer if package files don't change)
-COPY package.json package-lock.json ./
-RUN npm ci --legacy-peer-deps
+COPY package.json yarn.lock .yarnrc.yml ./
+RUN corepack enable && corepack prepare yarn@4.12.0 --activate && yarn install --immutable
 
 # Copy source code and build
 # Use config-template.json as config.json for build (real config is mounted at runtime)
 COPY . .
 RUN cp config-template.json config.json
-RUN npm run build -- --fast
+RUN yarn build --fast
 
 # ============================================
 # Stage 2: Production
