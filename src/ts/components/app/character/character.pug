@@ -42,7 +42,7 @@ page-loader(*ngIf="!playing")
 	.col-lg-6.character-tabs([setOutlineHidden]="!customOutlines" [class.character-tab-warning]="updateWarning")
 		h2.sr-only Настройка персонажа
 		tabset(type="pills" *ngIf="loaded" saveActiveTab="character-active-tab" label="Настройка персонажа")
-			tab(title="body")
+			tab(title="Тело")
 				.character-tab(*tabContent)
 					div(*ngIf="account?.supporter")
 						.row.form-group
@@ -209,7 +209,7 @@ page-loader(*ngIf="!playing")
 					hr
 					butt-mark-editor([info]="info" [state]="buttMarkState")
 
-			tab(title="mane")
+			tab(title="Грива")
 				.character-tab(*tabContent)
 					set-selection(
 						label="Грива" [base]="maneFill" [set]="info.mane" [sets]="manes" [nonLockable]="true"
@@ -219,49 +219,49 @@ page-loader(*ngIf="!playing")
 						label="Задняя грива" [base]="maneFill" [set]="info.backMane" [sets]="backManes"
 						[darken]="darken" (change)="changed()")
 
-			tab(title="tail")
+			tab(title="Хвост")
 				.character-tab(*tabContent)
 					set-selection(
-						label="Tail" [base]="maneFill" [set]="info.tail" [sets]="tails" [darken]="darken" (change)="changed()")
+						label="Хвост" [base]="maneFill" [set]="info.tail" [sets]="tails" [darken]="darken" (change)="changed()")
 					.form-group.text-center
 						button.btn.btn-sm.btn-default((click)="copyCoatColorToTail()" [disabled]="info.tail.lockFills[0]")
-							| Use body color
+							| Использовать цвет тела
 
-			tab(title="face")
+			tab(title="Лицо")
 				.character-tab(*tabContent)
 
 					.row.form-group
 						.col-sm-4.col-lock-box
-							label#eye-color Eye color
+							label#eye-color Цвет глаз
 							check-box.lock-box(
 								[(checked)]="info.lockEyeColor" [icon]="lockIcon" (checkedChange)="eyeColorLockChanged($event)"
-								label="Lock color for both eyes" title="Lock color for both eyes")
+								label="Одинаковый цвет обоих глаз" title="Одинаковый цвет обоих глаз")
 						.col-sm-8
 							color-picker([(color)]="info.eyeColorRight" (colorChange)="changed()" labelledBy="eye-color")
 					.row.form-group(*ngIf="!info.lockEyeColor")
-						label#eye-color-left.col-sm-4.col-form-label Eye color (left)
+						label#eye-color-left.col-sm-4.col-form-label Цвет левого глаза
 						.col-sm-8
 							color-picker([(color)]="info.eyeColorLeft" labelledBy="eye-color-left")
 
 					.row.form-group
 						.col-sm-4.col-lock-box
-							label#eye-whites-label Eye whites
+							label#eye-whites-label Белки глаз
 							check-box.lock-box(
 								[(checked)]="lockEyeWhites" [icon]="lockIcon" (checkedChange)="eyeWhiteLockChanged($event)"
-								label="Lock left eye white for both eyes" title="Lock left eye white for both eyes")
+								label="Одинаковые белки обоих глаз" title="Одинаковые белки обоих глаз")
 						.col-sm-8
 							color-picker([(color)]="info.eyeWhites" (colorChange)="changed()" labelledBy="eye-whites-label")
 					.row.form-group(*ngIf="info.unlockEyeWhites")
-						label#eye-whites-label-left.col-sm-4.col-form-label Eye whites (left)
+						label#eye-whites-label-left.col-sm-4.col-form-label Белки левого глаза
 						.col-sm-8
 							color-picker([(color)]="info.eyeWhitesLeft" labelledBy="eye-whites-label-left")
 
 					.row.form-group
 						.col-sm-4.col-lock-box
-							label#eyes {{info.lockEyes ? 'Eyes' : 'Right eye'}}
+							label#eyes {{info.lockEyes ? 'Глаза' : 'Правый глаз'}}
 							check-box.lock-box(
 								[(checked)]="info.lockEyes" [icon]="lockIcon" (checkedChange)="eyeOpennessChanged($event)"
-								label="Lock both eyes" title="Lock both eyes")
+								label="Связать оба глаза" title="Связать оба глаза")
 						.col-sm-8
 							sprite-selection(
 								[(selected)]="info.eyeOpennessRight" [sprites]="eyesRight" [fill]="info.eyeColorRight"
@@ -269,7 +269,7 @@ page-loader(*ngIf="!playing")
 								(selectedChange)="eyeOpennessChanged(info.lockEyes)" aria-labelledby="eyes")
 					.row.form-group(*ngIf="!info.lockEyes")
 						.col-sm-4
-							label#left-eye Left eye
+							label#left-eye Левый глаз
 						.col-sm-8
 							sprite-selection(
 								[(selected)]="info.eyeOpennessLeft" [sprites]="eyesLeft" [fill]="info.eyeColorLeft" [darken]="darken"
@@ -277,15 +277,15 @@ page-loader(*ngIf="!playing")
 
 					.row.form-group
 						.col-sm-4.col-lock-box
-							label Eyeshadow
+							label Тени для век
 							check-box.lock-box(
 								[(checked)]="info.eyeshadow" (checkedChange)="characterPreview.blink()"
-								label="Use eye shadow" title="Use eye shadow")
+								label="Использовать тени для век" title="Использовать тени для век")
 						.col-sm-8
-							color-picker([(color)]="info.eyeshadowColor" [isDisabled]="!info.eyeshadow" label="Eyeshadow color")
+							color-picker([(color)]="info.eyeshadowColor" [isDisabled]="!info.eyeshadow" label="Цвет теней")
 
 					.row.form-group
-						label#eyelashes.col-sm-4.col-form-label Eyelashes
+						label#eyelashes.col-sm-4.col-form-label Ресницы
 						.col-sm-8
 							sprite-selection(
 								[(selected)]="info.eyelashes" [sprites]="eyelashes" [fill]="info.eyeColorRight" [darken]="darken"
@@ -293,89 +293,89 @@ page-loader(*ngIf="!playing")
 
 					.row.form-group
 						.col-sm-4.col-lock-box
-							label#eyelashes-label Eyelash color
+							label#eyelashes-label Цвет ресниц
 							check-box.lock-box(
 								[(checked)]="lockEyelashColor" [icon]="lockIcon" (checkedChange)="eyelashLockChanged($event)"
-								label="Lock eyelash color for both eyes" title="Lock eyelash color for both eyes")
+								label="Одинаковый цвет ресниц" title="Одинаковый цвет ресниц")
 						.col-sm-8
 							color-picker([(color)]="info.eyelashColor" (colorChange)="changed()" labelledBy="eyelashes-label")
 					.row.form-group(*ngIf="!lockEyelashColor")
-						label#eyelashes-label-left.col-sm-4.col-form-label Eyelash color (left)
+						label#eyelashes-label-left.col-sm-4.col-form-label Цвет ресниц слева
 						.col-sm-8
 							color-picker([(color)]="info.eyelashColorLeft" labelledBy="eyelashes-label-left")
 
 					hr
 					set-selection(
-						label="Muzzle" base="info.coatFill" [set]="info.nose" [sets]="noses" [darken]="darken"
+						label="Морда" base="info.coatFill" [set]="info.nose" [sets]="noses" [darken]="darken"
 						[compact]="true" (change)="changed(); updateMuzzles()")
 					hr
 					set-selection(
-						label="Markings" [base]="coatFill" [set]="info.head" [sets]="heads" [darken]="darken"
+						label="Отметины" [base]="coatFill" [set]="info.head" [sets]="heads" [darken]="darken"
 						[onlyPatterns]="true" (change)="changed()")
 					hr
 					.row.form-group
-						label#fangs.col-sm-4.col-form-label Fangs
+						label#fangs.col-sm-4.col-form-label Клыки
 						.col-sm-8
 							sprite-selection(
 								[(selected)]="info.fangs" [sprites]="fangs" [fill]="info.nose.fills" [darken]="darken"
 								[outline]="info.nose.outlines" [circle]="info.coatFill" aria-labelledby="fangs")
 					.row.form-group
-						label#expression.col-sm-4.col-form-label(for="#expression-selection") Expression
+						label#expression.col-sm-4.col-form-label(for="#expression-selection") Выражение
 						.col-sm-8
 							sprite-selection#expression-selection(
 								[(selected)]="info.muzzle" [sprites]="muzzles" [fill]="info.nose.fills" [darken]="darken"
 								[outline]="info.nose.outlines" [circle]="info.coatFill" [limit]="9" aria-labelledby="expression")
 					hr
 					set-selection(
-						label="Facial hair" [base]="maneFill" [set]="info.facialHair" [sets]="facialHair" [darken]="darken"
+						label="Растительность на морде" [base]="maneFill" [set]="info.facialHair" [sets]="facialHair" [darken]="darken"
 						(change)="changed()")
 
-			tab(title="other")
+			tab(title="Другое")
 				.character-tab(*tabContent)
-					tabset.accessories-tabset(saveActiveTab="character-active-accessory-tab" label="Character accessories")
-						tab(title="head")
+					tabset.accessories-tabset(saveActiveTab="character-active-accessory-tab" label="Аксессуары персонажа")
+						tab(title="Голова")
 							.accessory-tab(*tabContent)
 								set-selection(
-									label="Head accessories" [set]="info.headAccessory" [sets]="headAccessories" [darken]="darken"
+									label="Аксессуары для головы" [set]="info.headAccessory" [sets]="headAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
 								hr
 								set-selection(
-									label="Ear accessories" [set]="info.earAccessory" [sets]="earAccessories" [darken]="darken"
+									label="Аксессуары для ушей" [set]="info.earAccessory" [sets]="earAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
 								hr
 								set-selection(
-									label="Face accessories" [set]="info.faceAccessory" [sets]="faceAccessories" [darken]="darken"
+									label="Аксессуары для лица" [set]="info.faceAccessory" [sets]="faceAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
 
-						tab(title="neck")
+						tab(title="Шея")
 							.accessory-tab(*tabContent)
 								set-selection(
-									label="Neck accessories" [set]="info.neckAccessory" [sets]="neckAccessories" [darken]="darken"
+									label="Аксессуары для шеи" [set]="info.neckAccessory" [sets]="neckAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
 
-						tab(title="legs")
+						tab(title="Ноги")
 							.accessory-tab(*tabContent)
 								.row.form-group
-									label.col-sm-4.col-form-label Use the same accessory
+									label.col-sm-4.col-form-label Использовать один аксессуар
 									.col-sm-8.text-muted.pt-1
 										.mb-2
 											custom-checkbox([(checked)]="info.lockBackLegAccessory")
-												| for front and back legs
+												| для передних и задних ног
 										.mb-2
 											custom-checkbox([(checked)]="lockFrontLegAccessory")
-												| for both front legs
+												| для обеих передних ног
 										.mb-2
 											custom-checkbox([(checked)]="lockBackLegAccessory" [disabled]="info.lockBackLegAccessory")
-												| for both back legs
+												| для обеих задних ног
 
 								set-selection(
-									[label]="info.lockFrontLegAccessories ? 'Front leg accessory' : 'Front leg accessory (left)'"
+									[label]="info.lockFrontLegAccessories ? 'Аксессуар для передней ноги' : 'Аксессуар для левой передней ноги'"
 									[set]="info.frontLegAccessory" [sets]="frontLegAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
 								hr
 								div(*ngIf="info.unlockFrontLegAccessory")
 									set-selection(
-										label="Front leg accessory (right)"
+										label="Аксессуар для правой передней ноги"
 										[set]="info.frontLegAccessoryRight" [sets]="frontLegAccessories" [darken]="darken"
 										[nonLockable]="true" (change)="changed()")
 									hr
@@ -383,43 +383,43 @@ page-loader(*ngIf="!playing")
 									custom-checkbox([(checked)]="info.lockBackLegAccessory") use the same accessory for back legs
 								div(*ngIf="!info.lockBackLegAccessory")
 									set-selection(
-										[label]="info.lockBackLegAccessories ? 'Back leg accessory' : 'Back leg accessory (left)'"
+										[label]="info.lockBackLegAccessories ? 'Аксессуар для задней ноги' : 'Аксессуар для левой задней ноги'"
 										[set]="info.backLegAccessory" [sets]="backLegAccessories" [darken]="darken"
 										[nonLockable]="true" (change)="changed()")
 									hr
 								div(*ngIf="!info.lockBackLegAccessory && info.unlockBackLegAccessory")
 									set-selection(
-										label="Back leg accessory (right)"
+										label="Аксессуар для правой задней ноги"
 										[set]="info.backLegAccessoryRight" [sets]="backLegAccessories" [darken]="darken"
 										[nonLockable]="true" (change)="changed()")
 
-						tab(title="chest")
+						tab(title="Грудь")
 							.accessory-tab(*tabContent)
 								set-selection(
-									label="Chest accessories" [set]="info.chestAccessory" [sets]="chestAccessories" [darken]="darken"
+									label="Аксессуары для груди" [set]="info.chestAccessory" [sets]="chestAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
 								set-selection(
-									*ngIf="hasSleeves(info.chestAccessory.type)" label="Sleeves" [set]="info.sleeveAccessory" [darken]="darken"
+									*ngIf="hasSleeves(info.chestAccessory.type)" label="Рукава" [set]="info.sleeveAccessory" [darken]="darken"
 									[sets]="sleeveAccessories" (change)="changed()")
 
-						tab(title="back")
+						tab(title="Спина")
 							.accessory-tab(*tabContent)
 								set-selection(
-									label="Back accessories" [set]="info.backAccessory" [sets]="backAccessories" [darken]="darken"
+									label="Аксессуары для спины" [set]="info.backAccessory" [sets]="backAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
 
-						tab(title="waist")
+						tab(title="Талия")
 							.accessory-tab(*tabContent)
 								set-selection(
-									label="Waist accessories" [set]="info.waistAccessory" [sets]="waistAccessories" [darken]="darken"
+									label="Аксессуары для талии" [set]="info.waistAccessory" [sets]="waistAccessories" [darken]="darken"
 									[nonLockable]="true" (change)="changed()")
 
-						tab(title="other")
+						tab(title="Другое")
 							.accessory-tab(*tabContent)
 								.form-group.d-flex.justify-content-center.pt-2
 									custom-checkbox([(checked)]="previewExtra") show preview
 									em.text-muted.ml-2
-										| (you have to enable these accessories in-game)
+										| (эти аксессуары нужно включить в игре)
 								set-selection(
-									label="Extra accessories" [set]="info.extraAccessory" [sets]="extraAccessories"
+									label="Дополнительные аксессуары" [set]="info.extraAccessory" [sets]="extraAccessories"
 									[darken]="darken" (change)="changed()")
