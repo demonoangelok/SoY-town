@@ -1,56 +1,56 @@
-h1(focusTitle) Account settings
+h1(focusTitle) Настройки аккаунта
 
 .row.text-large
 	.col-md-6
 		form(name="form" (submit)="submit()" style="max-width: 400px; margin-bottom: 100px")
 			.form-group
-				h3 Account details
+				h3 Данные аккаунта
 			.form-group
-				label(for="account-name") Account Name
+				label(for="account-name") Имя аккаунта
 				input#account-name.form-control(
 					type="text" name="name" [(ngModel)]="data.name" required [maxlength]="nameMaxLength")
-				small.form-text.text-warning This name will be visible to other players
+				small.form-text.text-warning Это имя будут видеть другие игроки
 			.form-group
 				label(for="birthdate")
-					| Date of birth
-					fa-icon.ml-1.text-danger(*ngIf="showAccountAlert" [icon]="alertIcon" title="Missing field value")
+					| Дата рождения
+					fa-icon.ml-1.text-danger(*ngIf="showAccountAlert" [icon]="alertIcon" title="Не заполнено обязательное поле")
 				date-picker([(date)]="data.birthdate")
 			.form-group(*ngIf="accountError")
 				.alert.alert-danger
 					| {{accountError}}
 			.form-group(*ngIf="accountSaved")
 				.alert.alert-success
-					| Changes saved
+					| Изменения сохранены
 			.form-group.text-right
 				button.btn.btn-default(type="submit" [disabled]="!canSubmit" style="min-width: 100px;")
 					| {{saveButtonText}}
 
 		ng-template(#copyTooltip)
 			.text-left
-				p {{ idCopied ? 'Your ID Copied!' : 'Copy' }}
+				p {{ idCopied ? 'ID скопирован!' : 'Copy' }}
 		div(style="margin-bottom: 100px;")
 			.form-group
-				h3.mb-3(style="color: #fff;") Account info
+				h3.mb-3(style="color: #fff;") Информация об аккаунте
 				.account-info-box(
 					style="background-color: #222; padding: 15px; border-radius: 5px;"
 				)
 					.mb-2(style="color: #9c9c9c;")
-						strong Account ID:
+						strong ID аккаунта:
 						code {{account?.id || '-'}}
-						a.icon-button.ml-2.cursor-pointer(*ngIf="account?.id" (click)="copyId(account!.id)" [tooltip]="copyTooltip" placement="top" containerClass="tooltip-desc" aria-label="Copy account id")
+						a.icon-button.ml-2.cursor-pointer(*ngIf="account?.id" (click)="copyId(account!.id)" [tooltip]="copyTooltip" placement="top" containerClass="tooltip-desc" aria-label="Скопировать ID аккаунта")
 							fa-icon([icon]="copyIcon" size="xs")
 					.mb-2(style="color: #9c9c9c;")
-						strong Creation date:
+						strong Дата создания:
 						| {{account?.creationDate || '-'}}
 					.mb-2(style="color: #9c9c9c;")
-						strong(style="color: #9c9c9c;") Total playtime: #[span.ml-1 {{ formatPlaytime(account?.playtimeSeconds) }}]
+						strong(style="color: #9c9c9c;") Общее время в игре: #[span.ml-1 {{ formatPlaytime(account?.playtimeSeconds) }}]
 		div(style="margin-bottom: 100px;")
 			.form-group
-				h3 Connected social accounts
+				h3 Подключённые соцсети
 
 			.form-group
 				p.text-muted.
-					If you remove social account, you won't be able to use it to sign-in to the game anymore.
+					Если отвязать соцсеть, через неё больше нельзя будет войти в игру.
 
 			.form-group
 				ul.list-unstyled
@@ -58,19 +58,19 @@ h1(focusTitle) Account settings
 						a([href]="s.url" target="_blank" rel="noopener noreferrer")
 							fa-icon.mr-1([icon]="icon(s.icon)" [fixedWidth]="true")
 							b #[span.sr-only {{s.icon}}] {{s.name}}
-						button.btn.btn-sm.btn-danger(*ngIf="sites.length > 1" (click)="removeSite(s)" [disabled]="removingSite")
-							| remove
+						button.btn.btn-sm.btn-danger(*ngIf="sites.length > 1" (click)="ОтвязатьSite(s)" [disabled]="removingSite")
+							| Отвязать
 
 			.form-group
 				p.text-danger.
-					Please do NOT connect any social sites that #[b do not belong to you!]
-					Connecting social sites belonging to other people may result in unexpected account merge
-					and loss of one or both accounts.
+					НЕ подключай соцсети, которые #[b тебе не принадлежат!]
+					Подключение чужих соцсетей может привести к неожиданному объединению аккаунтов
+					и потере одного или обоих аккаунтов.
 				p.text-danger.
-					Please contact our support email if you accidentally merge your account with someone else.
+					Если ты случайно объединила свой аккаунт с чужим, напиши в службу поддержки.
 				.dropdown(dropdown)
 					button.btn.btn-default.dropdown-toggle(dropdownToggle)
-						| connect another social site to this account
+						| подключить ещё одну соцсеть к этому аккаунту
 					.dropdown-menu(*dropdownMenu)
 						button.dropdown-item(*ngFor="let p of providers" (click)="connectSite(p)")
 							fa-icon.mr-1([icon]="icon(p.id)" [fixedWidth]="true")
@@ -86,30 +86,30 @@ h1(focusTitle) Account settings
 
 			.form-group(*ngIf="mergedAccount")
 				.alert.alert-success
-					| Account connected successfully
+					| Аккаунт успешно подключён
 
-			.form-group(*ngIf="removedAccount")
+			.form-group(*ngIf="ОтвязатьdAccount")
 				.alert.alert-success
-					| Account removed successfully
+					| Account Отвязатьd successfully
 
 	.col-md-6
 		div(style="margin-bottom: 100px;")
 			.form-group
 				.float-right
-					span.text-muted Page: {{page + 1}}
+					span.text-muted Страница: {{page + 1}}
 					button.btn.btn-sm.btn-outline-secondary.ml-2((click)="page = page - 1; pageChanged()" [disabled]="!hides || page === 0")
-						| Previous page
+						| Предыдущая
 					button.btn.btn-sm.btn-outline-secondary.ml-1((click)="page = page + 1; pageChanged()" [disabled]="!hides || hides.length < hidesPerPage")
-						| Next page
+						| Следующая
 				h3 Hidden players
 
 			div(*ngIf="!hides")
-				.text-muted.text-center.p-4 loading...
+				.text-muted.text-center.p-4 загрузка...
 
 			ul.list-unstyled(*ngIf="hides")
-				.text-muted.text-center.p-4(*ngIf="!hides.length") no hidden players
+				.text-muted.text-center.p-4(*ngIf="!hides.length") Нет скрытых игроков
 				li.item-connected-account.d-flex.align-items-center(*ngFor="let h of hides")
 					b.flex-grow-1 {{h.name}}
-					span.text-muted.mr-2 hidden {{h.date}}
+					span.text-muted.mr-2 скрыт {{h.date}}
 					button.btn.btn-sm.btn-danger((click)="unhidePlayer(h)")
-						| unhide player
+						| Показать игрока
