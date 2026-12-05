@@ -44,7 +44,7 @@ jobs:
         run: yarn build --fast
 
       - name: Run JavaScript tests
-        run: yarn test-js
+        run: yarn test-ts
 
   windows-build:
     name: Check Windows compatibility
