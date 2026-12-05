@@ -1,41 +1,41 @@
 .modal-header.d-none.d-sm-block.d-none-for-low-height
 	h4.modal-title(labelledBy=".modal")
-		| Actions
+		| Действия
 
 .modal-body.modal-checkboxes
 	tabset.fixed-height(
 		type="pills" saveActiveTab="testing-save-tab" [destroyOnHide]="false"
 		(activeIndexChange)="tabIndex = $event")
-		tab(title="Actions" [icon]="actionsIcon")
+		tab(title="Действия" [icon]="actionsIcon")
 			.action-columns(*tabContent)
 				.d-flex.align-items-center.mb-2(*ngFor="let a of actions")
 					action-button.mb-0.mr-2([draggableItem]="a" [action]="a" [shadow]="false")
 					b {{a.title}}
 
-		tab(title="Expressions" [icon]="expressionsIcon")
+		tab(title="Выражения" [icon]="expressionsIcon")
 			div(*tabContent)
 				.d-flex.mb-3
 					action-button.mb-0.mr-sm-4(
 						[draggableItem]="emoteAction" [action]="emoteAction" [shadow]="false" (draggableDrop)="drop($event)")
 					.sub-tabset.nav.nav-pills.mb-0
-						button.btn-unstyled.nav-link([class.active]="activeTab === 'right-eye'" (click)="activeTab = 'right-eye'") Right eye
-						button.btn-unstyled.nav-link([class.active]="activeTab === 'left-eye'" (click)="activeTab = 'left-eye'") Left eye
-						button.btn-unstyled.nav-link([class.active]="activeTab === 'mouth'" (click)="activeTab = 'mouth'") Mouth
-						button.btn-unstyled.nav-link([class.active]="activeTab === 'extra'" (click)="activeTab = 'extra'") Extra
+						button.btn-unstyled.nav-link([class.active]="activeTab === 'right-eye'" (click)="activeTab = 'right-eye'") Правый глаз
+						button.btn-unstyled.nav-link([class.active]="activeTab === 'left-eye'" (click)="activeTab = 'left-eye'") Левый глаз
+						button.btn-unstyled.nav-link([class.active]="activeTab === 'mouth'" (click)="activeTab = 'mouth'") Рот
+						button.btn-unstyled.nav-link([class.active]="activeTab === 'extra'" (click)="activeTab = 'extra'") Дополнительно
 				.fixed-height-tabset
 					div([class.inactive-tab]="activeTab !== 'right-eye'")
 						sprite-selection(
 							[(selected)]="eyeRight" [sprites]="eyesRight" [fill]="eyeColor"
-							[circle]="coatFill" [reverseExtra]="true" [skip]="1"
+							[circle]="coatFill" [reverseДополнительно]="true" [skip]="1"
 							[invisible]="tabIndex !== 1 || activeTab !== 'right-eye'"
 							(selectedChange)="changed(lockEyes)")
 
 					div([class.inactive-tab]="activeTab !== 'left-eye'")
 						custom-checkbox.mb-2([(checked)]="lockEyes" (checkedChange)="changed($event)")
-							| Use the same as right one
+							| Как справа
 						sprite-selection(
 							[(selected)]="eyeLeft" [sprites]="eyesLeft" [fill]="eyeColor" [disabled]="lockEyes"
-							[circle]="coatFill" [reverseExtra]="true" [skip]="1"
+							[circle]="coatFill" [reverseДополнительно]="true" [skip]="1"
 							[invisible]="tabIndex !== 1 || activeTab !== 'left-eye'"
 							(selectedChange)="changed(lockEyes)")
 
@@ -50,53 +50,53 @@
 						sprite-selection.mb-2(
 							[(selected)]="irisRight" [sprites]="irisesRight" [fill]="eyeColor"
 							[invisible]="tabIndex !== 1 || activeTab !== 'extra'"
-							[circle]="coatFill" [reverseExtra]="true" (selectedChange)="changed(lockEyes)")
+							[circle]="coatFill" [reverseДополнительно]="true" (selectedChange)="changed(lockEyes)")
 						custom-checkbox([(checked)]="lockIrises" (checkedChange)="changed(lockEyes)")
-							| Use the same as right one
+							| Как справа
 						sprite-selection.mt-2(
 							[(selected)]="irisLeft" [sprites]="irisesLeft" [fill]="eyeColor" [disabled]="lockIrises"
 							[invisible]="tabIndex !== 1 || activeTab !== 'extra'"
-							[circle]="coatFill" [reverseExtra]="true" (selectedChange)="changed(lockEyes)")
+							[circle]="coatFill" [reverseДополнительно]="true" (selectedChange)="changed(lockEyes)")
 						.d-flex.flex-wrap.mt-3
-							label.text-muted.mr-3 Other options
-							custom-checkbox([(checked)]="blush" (checkedChange)="changed(lockEyes)") Blush
-							custom-checkbox.ml-4([(checked)]="sleeping" (checkedChange)="changed(lockEyes)") Sleeping
-							custom-checkbox.ml-4([(checked)]="tears" (checkedChange)="changed(lockEyes)") Tears
-							custom-checkbox.ml-4([(checked)]="crying" (checkedChange)="changed(lockEyes)") Crying
-							custom-checkbox.ml-4([(checked)]="hearts" (checkedChange)="changed(lockEyes)") Hearts
+							label.text-muted.mr-3 Другие параметры
+							custom-checkbox([(checked)]="blush" (checkedChange)="changed(lockEyes)") Румянец
+							custom-checkbox.ml-4([(checked)]="sleeping" (checkedChange)="changed(lockEyes)") Сон
+							custom-checkbox.ml-4([(checked)]="tears" (checkedChange)="changed(lockEyes)") Слёзы
+							custom-checkbox.ml-4([(checked)]="crying" (checkedChange)="changed(lockEyes)") Плач
+							custom-checkbox.ml-4([(checked)]="hearts" (checkedChange)="changed(lockEyes)") Сердечки
 
-		tab(title="Chat" [icon]="chatIcon")
+		tab(title="Чат" [icon]="chatIcon")
 			.action-columns(*tabContent)
 				.d-flex.align-items-center.mb-2(*ngFor="let a of commands")
 					action-button.mb-0.mr-2([draggableItem]="a" [action]="a" [shadow]="false")
 					b {{a.title}}
 
-		tab(title="Options" [icon]="optionsIcon")
+		tab(title="Настройки" [icon]="optionsIcon")
 			div(*tabContent)
 				button.btn.btn-outline-secondary.mr-2.mb-2((click)="resetToDefault()")
-					| Reset to default actions
+					| Сбросить действия
 				button.btn.btn-outline-secondary.mr-2.mb-2((click)="clearActionBar()")
-					| Clear action bar
+					| Очистить панель действий
 				button.btn.btn-outline-secondary.mr-2.mb-2((click)="undo()")
-					| Undo
+					| Отменить
 				button.btn.btn-outline-secondary.mr-2.mb-2((click)="export()")
-					| Export actions
+					| Экспортировать действия
 				button.btn.btn-outline-secondary.mr-2.mb-2((click)="importFile.click()")
-					| Import actions
+					| Импортировать действия
 				input.d-none(#importFile type="file" (change)="import(importFile.files[0])")
 
-		tab(*ngIf="dev" title="Dev" [icon]="devIcon")
+		tab(*ngIf="dev" title="Разработка" [icon]="devIcon")
 			div(*tabContent)
 				.d-flex.mb-3
 					action-button.mb-0.mr-4(
 						[draggableItem]="entityAction" [action]="entityAction" [shadow]="false" (draggableDrop)="drop($event)")
 					input.form-control(
-						placeholder="entity name" [(ngModel)]="entityName" (ngModelChange)="updateEntity()" style="max-width: 200px;")
+						placeholder="имя объекта" [(ngModel)]="entityName" (ngModelChange)="updateEntity()" style="max-width: 200px;")
 				.d-flex.flex-wrap(style="height: 250px; overflow-y: scroll")
-					action-button(*ngFor="let a of entityActions" [draggableItem]="a" [action]="a")
+					action-button(*ngFor="let a of entityДействия" [draggableItem]="a" [action]="a")
 
 .modal-footer.d-flex
 	.flex-grow-1
-		em.text-muted Drag actions to the action bar
+		em.text-muted Перетащи действия на панель
 	button.btn.btn-outline-secondary((click)="ok()")
-		| Close
+		| Закрыть
