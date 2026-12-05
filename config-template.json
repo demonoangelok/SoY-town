@@ -1,5 +1,5 @@
 {
-  "title": "Nusa Town",
+  "title": "SoY Town",
   "discordLink": "<LINK_TO_DISCORD_INVITE>",
   "twitterLink": "<LINK_TO_TWITTER>",
   "contactEmail": "your_contact_email@example.com",
@@ -50,8 +50,8 @@
       "wsPort": 10090,
       "path": "/s00/ws",
       "local": "localhost:8090",
-      "name": "18+ Server",
-      "desc": "18+ speaking server, Adult topic are allowed",
+      "name": "SoY Town",
+      "desc": "Мир SoY Town. Свободное общение, мат разрешён.",
       "season": "summer",
       "holiday": "none",
       "flag": "",
@@ -59,7 +59,7 @@
         "test": false,
         "editor": false
       },
-      "alert": "18+"
+      "alert": ""
     },
     {
       "id": "safe",
