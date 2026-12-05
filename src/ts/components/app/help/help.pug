@@ -1,10 +1,10 @@
-h1(focusTitle) Help
+h1(focusTitle) Помощь
 
 .row.text-large
 	.col-md-7
 	
 		section
-			h2 Contact
+			h2 Контакты
 			p
 				| For technical issues, see the #[a(routerLink="/help" fragment="issues") Common Issues] section. If it doesn't solve your problem, 
 				| send an email to #[b {{contactEmail}}]
@@ -13,11 +13,11 @@ h1(focusTitle) Help
 				| .
 
 		section
-			h2 Controls
+			h2 Управление
 
 			ul.spaced-list
 				li
-					b movement
+					b Передвижение
 					.pl-2.mb-1.
 						Use
 						#[kbd-key(title="up arrow key"): fa-icon([icon]="upIcon")]
@@ -35,7 +35,7 @@ h1(focusTitle) Help
 						#[br]
 						Hold #[kbd-key(title="shift key") shift] to walk slowly.
 				li
-					b chat
+					b Чат
 					.pl-2.mb-1.
 						Use #[kbd-key(title="enter key") enter]
 						or #[kbd-key.gamepad.gamepad-blue(title="Gamepad X button") X]
@@ -53,46 +53,46 @@ h1(focusTitle) Help
 					#[b two finger tap]
 					or #[code /boop] command
 				li.
-					#[b interact] or #[b use item] - #[kbd-key(title="E key") E] or
+					#[b Взаимодействие] or #[b Использовать предмет] - #[kbd-key(title="E key") E] or
 					#[kbd-key.gamepad.gamepad-green(title="Gamepad A button") A]
 				li.
-					#[b land]  or #[b sit down] or #[b lie down] - 
+					#[b Приземлиться]  or #[b Сесть] or #[b Лечь] - 
 					#[kbd-key(title="X key") X] ,
 					#[kbd-key.gamepad.gamepad-dpad(title="Gamepad dpad down button") #[.dpad-down]]
 					or #[code /stand] and #[code /sit] and #[code /lie] commands
 				li.
-					#[b sit up] or #[b stand up] or #[b fly up] - 
+					#[b Приподняться] or #[b Встать] or #[b Взлететь] - 
 					#[kbd-key(title="C key") C] ,
 					#[kbd-key.gamepad.gamepad-dpad(title="Gamepad dpad up button") #[.dpad-up]]
 					or #[code /sit] and #[code /stand] and #[code /fly] commands
 				li.
-					#[b turn head] - 
+					#[b Повернуть голову] - 
 					#[kbd-key(title="H key") H]
 					or #[kbd-key.gamepad.gamepad-stick(title="Gamepad right stick") R#[.t]#[.l]#[.r]#[.b]]
 					or #[code /turn] command
 				li.
-					#[b zoom in / out] -
+					#[b Приблизить / отдалить] -
 					#[kbd-key(title="P key") P] and #[kbd-key(title="O key") O]
 					or #[kbd-key.gamepad.gamepad-yellow(title="Gamepad Y button") Y]
 				li.
-					#[b hide all text] -
+					#[b Скрыть весь текст] -
 					#[kbd-key(title="F2 key") F2]
 				li.
-					#[b hide public chat] -
+					#[b Скрыть общий чат] -
 					#[kbd-key(title="F3 key") F3]
 				li.
-					#[b see through objects] -
+					#[b Просвечивание объектов] -
 					#[kbd-key(title="F4 key") F4]
 				li
-					| #[b fullscreen] - 
+					| #[b Полный экран] - 
 					span(*ngIf="!mac")
 						| #[kbd-key(title="F11 key") F11]
 					span(*ngIf="mac")
 						| #[kbd-key(title="Control key") ctrl] + #[kbd-key(title="command key") ⌘] + #[kbd-key(title="F key") F]
 
 		section
-			h2 Expressions
-			p To change your pony face expression in game:
+			h2 Выражения
+			p Чтобы изменить выражение мордочки персонажа в игре:
 
 			ul.spaced-list
 				li type any emote in the chat <code>:)</code>
@@ -103,8 +103,8 @@ h1(focusTitle) Help
 				li use emotes with blushies like <code>O//O</code> or <code>O//v//O</code>
 
 		section
-			h2 Chat commands
-			p Following chat commands are available in the game chat:
+			h2 Команды чата
+			p В игровом чате доступны следующие команды:
 
 			ul.spaced-list
 				li <code>/help</code>, <code>/h</code> or <code>/?</code> - list all available commands
@@ -159,7 +159,7 @@ h1(focusTitle) Help
 						li <code>/restoretoolbox</code> - restores toolbox to the house (need to be alone in the house or a party leader)
 
 		section
-			h2 Chat emojis
+			h2 Эмодзи чата
 			p.
 				You can use emojis in chat by typing their name surrounded by colons #[samp :apple:]
 				or by using unicode characters assigned to them. Available emotes:
@@ -173,7 +173,7 @@ h1(focusTitle) Help
 
 	.col-md-5
 		section
-			h2#issues Common issues
+			h2#issues Частые проблемы
 
 			section
 				h4 Keys stuck when using iPad keyboard
