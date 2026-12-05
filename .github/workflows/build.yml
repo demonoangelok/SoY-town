@@ -9,6 +9,10 @@ on:
       - main
       - soy-initial-settings
 
+concurrency:
+  group: soy-town-build-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -38,3 +42,6 @@ jobs:
 
       - name: Build SoY Town
         run: yarn build --fast
+
+      - name: Run JavaScript tests
+        run: yarn test-js
