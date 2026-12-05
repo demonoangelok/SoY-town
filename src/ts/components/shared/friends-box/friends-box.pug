@@ -19,7 +19,7 @@
 						button.dropdown-item((click)="setStatus('invisible')")
 							fa-icon.mr-2.text-muted([icon]="statusIcon" size="xs" [fixedWidth]="true")
 							| Показывать не в сети
-		.friends-list(*ngIf="friends && friends.length; else noДрузья")
+		.friends-list(*ngIf="friends && friends.length; else noFriends")
 			//- [itemSize]="42")
 			.friends-item(
 				dropdown
@@ -38,9 +38,9 @@
 							.text-muted.float-right.ml-2(*ngIf="!f.online") не в сети
 							.text-muted.friends-item-account {{f.accountName}}
 				.friends-item-delete.d-flex.px-2.py-1(*ngIf="removing === f")
-					button.btn.btn-sm.btn-outline-success.flex-grow-1((click)="cancelУдалить(); $event.stopPropagation()")
+					button.btn.btn-sm.btn-outline-success.flex-grow-1((click)="cancelRemove(); $event.stopPropagation()")
 						| Отмена
-					button.btn.btn-sm.btn-outline-danger.flex-grow-1.ml-2((click)="confirmУдалить(); $event.stopPropagation()")
+					button.btn.btn-sm.btn-outline-danger.flex-grow-1.ml-2((click)="confirmRemove(); $event.stopPropagation()")
 						| Подтвердить удаление
 				//- span.badge.badge-none.friends-item-server PG
 				.options-dropdown-menu.dropdown-menu(*dropdownMenu)
@@ -48,7 +48,7 @@
 					button.dropdown-item((click)="inviteToParty(f)" [disabled]="!f.online") Пригласить в группу
 					.dropdown-divider
 					button.dropdown-item((click)="remove(f)") Удалить
-		ng-template(#noДрузья)
+		ng-template(#noFriends)
 			.text-center.text-muted.p-2(*ngIf="friends")
 				| выбери игрока и используй меню #[fa-icon([icon]="userOptionsIcon")], чтобы добавить его в друзья
 			.text-center.text-muted.p-2(*ngIf="!friends")
