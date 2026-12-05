@@ -30,7 +30,7 @@
 		tab(title="Графика" [icon]="graphicsIcon")
 			div(*tabContent)
 				.form-group
-					label#graphics-quality-label Графика quality
+					label#graphics-quality-label Качество графики
 					div
 						slider-bar.mr-2.mb-2(
 							[(value)]="browser.graphicsQuality" [min]="0" [max]="maxGraphicsQuality" [step]="1"
@@ -54,7 +54,7 @@
 				.form-group
 					custom-checkbox(
 						[(checked)]="browser.showFps"
-						help="Показывать FPS counter")
+						help="Показывать счётчик FPS.")
 						| Показывать FPS
 
 		tab(title="Чат" [icon]="chatIcon")
@@ -82,14 +82,14 @@
 						small.form-text.text-muted.mt-0 Показывает время перед сообщениями в журнале чата.
 
 				.form-group
-					label#chatlog-opacity-label Chatlog background opacity
+					label#chatlog-opacity-label Прозрачность фона журнала чата
 					div
 						slider-bar.mr-2(
 							[(value)]="account.chatlogOpacity" style="max-width: 300px" labelledBy="chatlog-opacity-label")
 						| {{(account.chatlogOpacity / 100) | percent}}
 					small.form-text.text-muted.mt-0 Изменяет прозрачность фона журнала чата, чтобы его было удобнее читать.
 				.form-group
-					label#chatlog-range-label Chatlog range
+					label#chatlog-range-label Дальность журнала чата
 					div
 						slider-bar.mr-2(
 							[(value)]="account.chatlogRange" [min]="minChatlogRange" [max]="maxChatlogRange" [step]="1"
