@@ -76,7 +76,7 @@
 
 .form-group(*ngIf="protectionError && !offline")
 	.alert.alert-info(role="alert")
-		| Ошибка Cloudflare, #[button.btn.btn-sm.btn-outline-default((click)="перезагрузить()") перезагрузить] to continue.
+		| Ошибка Cloudflare, #[button.btn.btn-sm.btn-outline-default((click)="reload()") перезагрузить] to continue.
 
 .form-group(*ngIf="updateWarning")
 	.alert.alert-warning(role="alert")
@@ -91,11 +91,11 @@
 
 .form-group(*ngIf="invalidVersion && !offline")
 	.alert.alert-danger(role="alert")
-		| Версия игры устарела, #[button.btn.btn-sm.btn-outline-default((click)="перезагрузить()") перезагрузить] чтобы продолжить игру.
+		| Версия игры устарела, #[button.btn.btn-sm.btn-outline-default((click)="reload()") перезагрузить] чтобы продолжить игру.
 
 .form-group(*ngIf="isAccessError")
 	.alert.alert-danger(role="alert")
-		| Ты больше не вошла в аккаунт, #[button.btn.btn-sm.btn-outline-default((click)="перезагрузить()") перезагрузить] чтобы снова войти.
+		| Ты больше не вошла в аккаунт, #[button.btn.btn-sm.btn-outline-default((click)="reload()") перезагрузить] чтобы снова войти.
 
 .form-group(*ngIf="failedToLoadImages")
 	.alert.alert-danger(role="alert")
