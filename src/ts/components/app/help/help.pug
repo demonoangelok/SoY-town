@@ -3,7 +3,7 @@ h1(focusTitle) Помощь
 .row.text-large
 	.col-md-7
 	
-		section
+		section(*ngIf="contactEmail || contactDiscord")
 			h2 Контакты
 			p
 				| Если возникли технические проблемы, сначала загляни в раздел #[a(routerLink="/help" fragment="issues") «Частые проблемы»]. Если это не поможет, 
