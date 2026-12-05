@@ -1,12 +1,12 @@
 div(*ngIf="!playing")
 	.text-center.heading
-		img.pixelart.home-logo(revSrc="images/logo-large.png" alt="Nusa Town")
+		img.pixelart.home-logo(revSrc="images/logo-large.png" alt="SoY Town")
 
 	.mx-auto.home-content
 		page-loader
 
 		div(*ngIf="!loading")
-			h1.sr-only(focusTitle) Home
+			h1.sr-only(focusTitle) Главная
 
 			.form-group(*ngIf="authError")
 				.alert.alert-danger(role="alert")
