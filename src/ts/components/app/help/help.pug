@@ -6,10 +6,10 @@ h1(focusTitle) Помощь
 		section
 			h2 Контакты
 			p
-				| For technical issues, see the #[a(routerLink="/help" fragment="issues") Common Issues] section. If it doesn't solve your problem, 
-				| send an email to #[b {{contactEmail}}]
+				| Если возникли технические проблемы, сначала загляни в раздел #[a(routerLink="/help" fragment="issues") «Частые проблемы»]. Если это не поможет, 
+				| напиши на почту #[b {{contactEmail}}]
 				span(*ngIf="contactDiscord")
-					|  or message #[b {{contactDiscord}}] on Discord
+					|  или напиши #[b {{contactDiscord}}] в Discord
 				| .
 
 		section
@@ -20,87 +20,87 @@ h1(focusTitle) Помощь
 					b Передвижение
 					.pl-2.mb-1.
 						Use
-						#[kbd-key(title="up arrow key"): fa-icon([icon]="upIcon")]
-						#[kbd-key(title="left arrow key"): fa-icon([icon]="leftIcon")]
-						#[kbd-key(title="down arrow key"): fa-icon([icon]="downIcon")]
-						#[kbd-key(title="right arrow key"): fa-icon([icon]="rightIcon")]
+						#[kbd-key(title="стрелка вверх"): fa-icon([icon]="upIcon")]
+						#[kbd-key(title="стрелка влево"): fa-icon([icon]="leftIcon")]
+						#[kbd-key(title="стрелка вниз"): fa-icon([icon]="downIcon")]
+						#[kbd-key(title="стрелка вправо"): fa-icon([icon]="rightIcon")]
 						,
 						#[kbd-key(title="W key") W]
 						#[kbd-key(title="A key") A]
 						#[kbd-key(title="S key") S]
 						#[kbd-key(title="D key") D]
 						,
-						#[kbd-key.gamepad.gamepad-stick(title="Gamepad left stick") L#[.t]#[.l]#[.r]#[.b]]
-						or #[b touch and drag] to move.
+						#[kbd-key.gamepad.gamepad-stick(title="левый стик геймпада") L#[.t]#[.l]#[.r]#[.b]]
+						или #[b коснись и перетащи], чтобы двигаться.
 						#[br]
-						Hold #[kbd-key(title="shift key") shift] to walk slowly.
+						Удерживай #[kbd-key(title="клавиша Shift") Shift], чтобы идти медленно.
 				li
 					b Чат
 					.pl-2.mb-1.
-						Use #[kbd-key(title="enter key") enter]
+						Нажми #[kbd-key(title="клавиша Enter") Enter]
 						or #[kbd-key.gamepad.gamepad-blue(title="Gamepad X button") X]
-						to open chat box and send a message.
+						чтобы открыть чат и отправить сообщение.
 						#[br]
-						Use #[kbd-key(title="escape key") esc]
+						Нажми #[kbd-key(title="клавиша Escape") Esc]
 						or #[kbd-key.gamepad.gamepad-blue(title="Gamepad X button") X]
-						to cancel the message.
+						чтобы отменить сообщение.
 				li.
-					hold #[kbd-key(title="shift key") shift] to be able to click on ground and items behind other players
+					удерживай #[kbd-key(title="клавиша Shift") Shift], чтобы нажимать на землю и предметы за другими игроками
 				li.
-					#[b boop] - 
+					#[b буп] - 
 					#[kbd-key(title="B key") B] ,
 					#[kbd-key.gamepad.gamepad-red(title="Gamepad B button") B] ,
 					#[b two finger tap]
 					or #[code /boop] command
 				li.
-					#[b Взаимодействие] or #[b Использовать предмет] - #[kbd-key(title="E key") E] or
-					#[kbd-key.gamepad.gamepad-green(title="Gamepad A button") A]
+					#[b Взаимодействие] or #[b Использовать предмет] - #[kbd-key(title="клавиша E") E] or
+					#[kbd-key.gamepad.gamepad-green(title="кнопка A на геймпаде") A]
 				li.
 					#[b Приземлиться]  or #[b Сесть] or #[b Лечь] - 
-					#[kbd-key(title="X key") X] ,
-					#[kbd-key.gamepad.gamepad-dpad(title="Gamepad dpad down button") #[.dpad-down]]
+					#[kbd-key(title="клавиша X") X] ,
+					#[kbd-key.gamepad.gamepad-dpad(title="вниз на крестовине геймпада") #[.dpad-down]]
 					or #[code /stand] and #[code /sit] and #[code /lie] commands
 				li.
 					#[b Приподняться] or #[b Встать] or #[b Взлететь] - 
-					#[kbd-key(title="C key") C] ,
-					#[kbd-key.gamepad.gamepad-dpad(title="Gamepad dpad up button") #[.dpad-up]]
+					#[kbd-key(title="клавиша C") C] ,
+					#[kbd-key.gamepad.gamepad-dpad(title="вверх на крестовине геймпада") #[.dpad-up]]
 					or #[code /sit] and #[code /stand] and #[code /fly] commands
 				li.
 					#[b Повернуть голову] - 
-					#[kbd-key(title="H key") H]
-					or #[kbd-key.gamepad.gamepad-stick(title="Gamepad right stick") R#[.t]#[.l]#[.r]#[.b]]
+					#[kbd-key(title="клавиша H") H]
+					or #[kbd-key.gamepad.gamepad-stick(title="правый стик геймпада") R#[.t]#[.l]#[.r]#[.b]]
 					or #[code /turn] command
 				li.
 					#[b Приблизить / отдалить] -
-					#[kbd-key(title="P key") P] and #[kbd-key(title="O key") O]
-					or #[kbd-key.gamepad.gamepad-yellow(title="Gamepad Y button") Y]
+					#[kbd-key(title="клавиша P") P] and #[kbd-key(title="клавиша O") O]
+					or #[kbd-key.gamepad.gamepad-yellow(title="кнопка Y на геймпаде") Y]
 				li.
 					#[b Скрыть весь текст] -
-					#[kbd-key(title="F2 key") F2]
+					#[kbd-key(title="клавиша F2") F2]
 				li.
 					#[b Скрыть общий чат] -
-					#[kbd-key(title="F3 key") F3]
+					#[kbd-key(title="клавиша F3") F3]
 				li.
 					#[b Просвечивание объектов] -
-					#[kbd-key(title="F4 key") F4]
+					#[kbd-key(title="клавиша F4") F4]
 				li
 					| #[b Полный экран] - 
 					span(*ngIf="!mac")
-						| #[kbd-key(title="F11 key") F11]
+						| #[kbd-key(title="клавиша F11") F11]
 					span(*ngIf="mac")
-						| #[kbd-key(title="Control key") ctrl] + #[kbd-key(title="command key") ⌘] + #[kbd-key(title="F key") F]
+						| #[kbd-key(title="клавиша Control") ctrl] + #[kbd-key(title="клавиша Command") ⌘] + #[kbd-key(title="клавиша F") F]
 
 		section
 			h2 Выражения
 			p Чтобы изменить выражение мордочки персонажа в игре:
 
 			ul.spaced-list
-				li type any emote in the chat <code>:)</code>
-				li end your message with an emote <code>Hey there :D</code>
-				li change expression <b>without saying</b> anything, by writing the emote as a chat command <code>/:D</code>
-				li make the expression permanent using <code>/e :(</code> command and use <code>/e</code> to get your default expression back
-				li use both horizontal and vertical emotes: <code>&gt;:(</code> <code>D:</code> <code>O_o</code> <code>^c^</code> <code>6.9</code>
-				li use emotes with blushies like <code>O//O</code> or <code>O//v//O</code>
+				li введи любое выражение в чат <code>:)</code>
+				li закончи сообщение выражением <code>Hey there :D</code>
+				li измени выражение <b>без отправки сообщения</b>, введя его как команду чата <code>/:D</code>
+				li закрепи выражение, используя команду <code>/e :(</code> command and use <code>/e</code> to get your default expression back
+				li используй горизонтальные и вертикальные выражения: <code>&gt;:(</code> <code>D:</code> <code>O_o</code> <code>^c^</code> <code>6.9</code>
+				li попробуй выражения с румянцем, например <code>O//O</code> or <code>O//v//O</code>
 
 		section
 			h2 Команды чата
