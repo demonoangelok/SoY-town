@@ -1,0 +1,32 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    command: sleep infinity
+    volumes:
+      - ..:/workspaces/SoY-town:cached
+    working_dir: /workspaces/SoY-town
+    environment:
+      NODE_ENV: development
+      MOCK_LOGIN: "true"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    expose:
+      - "8090"
+      - "10090"
+
+  mongodb:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - soy-town-mongo:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ ping: 1 }).ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  soy-town-mongo:
