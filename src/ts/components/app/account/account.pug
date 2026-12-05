@@ -58,7 +58,7 @@ h1(focusTitle) Настройки аккаунта
 						a([href]="s.url" target="_blank" rel="noopener noreferrer")
 							fa-icon.mr-1([icon]="icon(s.icon)" [fixedWidth]="true")
 							b #[span.sr-only {{s.icon}}] {{s.name}}
-						button.btn.btn-sm.btn-danger(*ngIf="sites.length > 1" (click)="ОтвязатьSite(s)" [disabled]="removingSite")
+						button.btn.btn-sm.btn-danger(*ngIf="sites.length > 1" (click)="removeSite(s)" [disabled]="removingSite")
 							| Отвязать
 
 			.form-group
