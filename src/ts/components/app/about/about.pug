@@ -9,18 +9,18 @@ h1(focusTitle) О проекте
 		h2 Контакты
 		p По всем вопросам пишите на электронную почту #[b {{contactEmail}}]
 			span(*ngIf="contactDiscord")
-				|  or message #[b {{contactDiscord}}] on Discord
+				|  или напишите #[b {{contactDiscord}}] в Discord
 			| .
 
 		h2 Технологии
 
 		p.
-			The entire game is written in #[a(href="http://www.typescriptlang.org/") TypeScript],
-			a typed superset of JavaScript that compiles to plain JavaScript.
-			Server side code is running on #[a(href="https://nodejs.org/en/") Node.js]
-			server with WebSockets for communication.
-			User interface is built using #[a(href="https://angular.io/") Angular]
-			framework and the game itself is using WebGL for rendering graphics.
+			Вся игра написана на #[a(href="http://www.typescriptlang.org/") TypeScript],
+			типизированном расширении JavaScript, которое компилируется в обычный JavaScript.
+			Серверная часть работает на #[a(href="https://nodejs.org/en/") Node.js]
+			с использованием WebSocket для обмена данными.
+			Пользовательский интерфейс создан на #[a(href="https://angular.io/") Angular],
+			а для отображения графики игра использует WebGL.
 
 		h2 Создатели SoY Town
 		.mb-4
