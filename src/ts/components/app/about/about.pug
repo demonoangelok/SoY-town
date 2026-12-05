@@ -34,7 +34,7 @@ h1(focusTitle) О проекте
 						.text-muted Художница SoY Town
 
 		div(*ngIf="credits.length")
-			h2 Команда
+			h2 Команда исходной основы
 
 			.mb-4
 				.row.team-members
@@ -50,7 +50,7 @@ h1(focusTitle) О проекте
 				//- small.text-muted
 					em avatars by #[a.text-muted(href="link") Name]
 
-		h2 Участники проекта
+		h2 Авторы исходных материалов
 
 		div(*ngFor="let g of contributors")
 			h3 {{g.group}}
