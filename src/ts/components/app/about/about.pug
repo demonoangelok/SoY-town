@@ -1,18 +1,18 @@
-h1(focusTitle) About
+h1(focusTitle) О проекте
 
 .row.text-large
 	.col-lg-7
-		p.lead A Pony Town custom server
+		p.lead Собственный игровой мир SoY Town
 
-		p This game is a derivative work based on  #[a(href="https://pony.town") Pony Town]. The developers of Pony Town are not responsible for it in any way.
+		p Эта игра создана на основе #[a(href="https://pony.town") Pony Town]. Разработчики Pony Town не несут ответственности за SoY Town.
 
-		h2 Contact
-		p For all inquiries please send an email to #[b {{contactEmail}}]
+		h2 Контакты
+		p По всем вопросам пишите на электронную почту #[b {{contactEmail}}]
 			span(*ngIf="contactDiscord")
 				|  or message #[b {{contactDiscord}}] on Discord
 			| .
 
-		h2 Technology
+		h2 Технологии
 
 		p.
 			The entire game is written in #[a(href="http://www.typescriptlang.org/") TypeScript],
@@ -23,7 +23,7 @@ h1(focusTitle) About
 			framework and the game itself is using WebGL for rendering graphics.
 
 		div(*ngIf="credits.length")
-			h2 The Team
+			h2 Команда
 
 			.mb-4
 				.row.team-members
@@ -39,7 +39,7 @@ h1(focusTitle) About
 				//- small.text-muted
 					em avatars by #[a.text-muted(href="link") Name]
 
-		h2 Contributors
+		h2 Участники проекта
 
 		div(*ngFor="let g of contributors")
 			h3 {{g.group}}
@@ -51,7 +51,7 @@ h1(focusTitle) About
 
 	.col-lg-5
 
-		h2 Changelog
+		h2 История обновлений
 
 		div(*ngFor="let v of changelog")
 			h4 {{v.version}}
