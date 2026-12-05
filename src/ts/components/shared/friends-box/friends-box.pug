@@ -1,30 +1,30 @@
 .friends-box.dropdown(
 	dropdown autoClose="outsideClick" (isOpenChange)="toggle()" [hookToCanvas]="true" [focusOnOpen]="false"
 	[preventAutoCloseOnOutlet]="true")
-	button.game-button.dropdown-toggle.no-arrow(dropdownToggle (click)="false" title="Friends")
+	button.game-button.dropdown-toggle.no-arrow(dropdownToggle (click)="false" title="Друзья")
 		fa-icon([icon]="friendsIcon" [fixedWidth]="true")
 	.friends-dropdown-menu.dropdown-menu.dropdown-menu-right(*dropdownMenu)
 		.friends-list-header.list-unstyled
 			.dropdown-header.d-flex
-				.flex-grow-1 Friends
+				.flex-grow-1 Друзья
 				.dropdown(dropdown)
 					button.dropdown-toggle.no-arrow(dropdownToggle)
-						span.text-success(*ngIf="!hidden") online
-						span.text-muted(*ngIf="hidden") offline
+						span.text-success(*ngIf="!hidden") в сети
+						span.text-muted(*ngIf="hidden") не в сети
 						fa-icon.ml-2([icon]="cogIcon")
 					.dropdown-menu.dropdown-menu-right(*dropdownMenu)
-						button.dropdown-item((click)="setStatus('online')")
+						button.dropdown-item((click)="setStatus('в сети')")
 							fa-icon.mr-2.text-success([icon]="statusIcon" size="xs" [fixedWidth]="true")
-							| Online
+							| В сети
 						button.dropdown-item((click)="setStatus('invisible')")
 							fa-icon.mr-2.text-muted([icon]="statusIcon" size="xs" [fixedWidth]="true")
-							| Show as Offline
-		.friends-list(*ngIf="friends && friends.length; else noFriends")
+							| Показывать не в сети
+		.friends-list(*ngIf="friends && friends.length; else noДрузья")
 			//- [itemSize]="42")
 			.friends-item(
 				dropdown
 				*ngFor="let f of friends"
-				[ngClass]="f.online ? 'online' : 'offline'"
+				[ngClass]="f.в сети ? 'в сети' : 'не в сети'"
 				[useOutlet]="true"
 				[hookToCanvas]="true"
 				[focusOnOpen]="false"
@@ -34,22 +34,22 @@
 					.flex-grow-1.friends-item-details
 						.friends-item-name {{f.actualName}}&#160;
 						.friends-item-more
-							.text-success.float-right.ml-2(*ngIf="f.online") online
-							.text-muted.float-right.ml-2(*ngIf="!f.online") offline
+							.text-success.float-right.ml-2(*ngIf="f.в сети") в сети
+							.text-muted.float-right.ml-2(*ngIf="!f.в сети") не в сети
 							.text-muted.friends-item-account {{f.accountName}}
 				.friends-item-delete.d-flex.px-2.py-1(*ngIf="removing === f")
-					button.btn.btn-sm.btn-outline-success.flex-grow-1((click)="cancelRemove(); $event.stopPropagation()")
-						| Cancel
-					button.btn.btn-sm.btn-outline-danger.flex-grow-1.ml-2((click)="confirmRemove(); $event.stopPropagation()")
-						| Confirm remove
+					button.btn.btn-sm.btn-outline-success.flex-grow-1((click)="cancelУдалить(); $event.stopPropagation()")
+						| Отмена
+					button.btn.btn-sm.btn-outline-danger.flex-grow-1.ml-2((click)="confirmУдалить(); $event.stopPropagation()")
+						| Подтвердить удаление
 				//- span.badge.badge-none.friends-item-server PG
 				.options-dropdown-menu.dropdown-menu(*dropdownMenu)
-					button.dropdown-item((click)="sendMessageTo(f)" [disabled]="!f.online") Send whisper
-					button.dropdown-item((click)="inviteToParty(f)" [disabled]="!f.online") Invite to party
+					button.dropdown-item((click)="sendMessageTo(f)" [disabled]="!f.в сети") Написать личное сообщение
+					button.dropdown-item((click)="inviteToParty(f)" [disabled]="!f.в сети") Пригласить в группу
 					.dropdown-divider
-					button.dropdown-item((click)="remove(f)") Remove
-		ng-template(#noFriends)
+					button.dropdown-item((click)="remove(f)") Удалить
+		ng-template(#noДрузья)
 			.text-center.text-muted.p-2(*ngIf="friends")
-				| select a player and use #[fa-icon([icon]="userOptionsIcon")] menu to add them to your friends
+				| выбери игрока и используй меню #[fa-icon([icon]="userOptionsIcon")], чтобы добавить его в друзья
 			.text-center.text-muted.p-2(*ngIf="!friends")
-				| Loading...
+				| Загрузка...
