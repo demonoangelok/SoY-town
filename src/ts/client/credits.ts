@@ -19,55 +19,55 @@ export interface Contributors {
 export const CREDITS: Credit[] = [
 		{
 		name: 'Ardo Zapp',
-		title: 'Owner / Lead Developer',
+		title: 'Владелец / ведущий разработчик',
 		avatarImage: 'ardo-zapp.webp',
 		links: ['https://www.facebook.com/ardo.zapp', 'https://github.com/ardo-zapp'],
 		},
 		{
 		name: 'Rinonmac',
-		title: 'Programmer',
+		title: 'Программист',
 		avatarImage: 'rinonmac.webp',
 		links: ['https://github.com/rinonmac'],
 		},
 		{
 		name: 'Land Burner',
-		title: 'Artist / Admin',
+		title: 'Художник / администратор',
 		avatarImage: 'land-burner.webp',
 		links: ['https://www.facebook.com/ikkrifik'],
 		},
 		{
 		name: 'OhZuya',
-		title: 'Artist / Admin',
+		title: 'Художник / администратор',
 		avatarImage: 'ohzuya.webp',
 		links: ['https://www.facebook.com/ohzuya.gaming.5'],
 		},
 		{
 		name: 'Kimmy Alina',
-		title: 'Artist',
+		title: 'Художник',
 		avatarImage: 'kimmy-alina.webp',
 		links: ['https://www.instagram.com/k1mmyal1na/'],
 		},
 		{
 		name: 'Diane',
-		title: 'Artist',
+		title: 'Художник',
 		avatarImage: 'diane.webp',
 		links: ['https://facebook.com/dex.vortex'],
 		},
 		{
 		name: 'Shozo Fox',
-		title: 'Moderator',
+		title: 'Модератор',
 		avatarImage: 'shozo-fox.webp',
 		links: ['https://www.tiktok.com/@shozo_fox', 'https://www.instagram.com/shozofox'],
 		},
 		{
 		name: 'Papercliff',
-		title: 'Moderator',
+		title: 'Модератор',
 		avatarImage: 'papercliff.webp',
 		links: ['https://x.com/Papercliff_PT'],
 		},
 		{
 		name: 'Zalfa Oriana',
-		title: 'Moderator',
+		title: 'Модератор',
 		avatarImage: 'zalfa-oriana.webp',
 		links: ['https://facebook.com/zalfa.oriana.1', 'https://youtube.com/c/ZalfaOriana'],
 		}
@@ -75,19 +75,19 @@ export const CREDITS: Credit[] = [
 
 export const CONTRIBUTORS: Contributors[] = [
 		{
-		group: 'Music Composers',
+		group: 'Композиторы музыки',
 		contributors: [
-		{ name: 'Wandering Artist', links: ['https://wanderingartist.bandcamp.com/', 'https://www.youtube.com/user/WanderingArtistMusic'] },
+		{ name: 'Wandering Художник', links: ['https://wanderingartist.bandcamp.com/', 'https://www.youtube.com/user/WanderingХудожникMusic'] },
 		],
 		},
 		{
-		group: 'Programmers',
+		group: 'Программистs',
 		contributors: [
 		{ name: 'Ardo Zapp', links: ['https://github.com/ardo-zapp'] },
 		],
 		},
 		{
-		group: 'Artists',
+		group: 'Художникs',
 		contributors: [
 		{ name: 'Shino', links: ['https://www.deviantart.com/shinodage'] },
 		{ name: 'ChiraChan', links: ['https://www.deviantart.com/chiramii-chan', 'https://chirachan-art.tumblr.com/'] },
