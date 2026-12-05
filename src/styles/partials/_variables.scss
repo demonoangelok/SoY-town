@@ -1,11 +1,11 @@
 @use "sass:color";
 // bootstrap
 
-$primary: #ca7e4e;
-$secondary: #6c757d;
+$primary: #9b78d3;
+$secondary: #81758f;
 $default: #fafafa;
 $success: #5cb85c;
-$info: #3ab7da;
+$info: #78a9d4;
 $warning: #df871c;
 $danger: #d9534f;
 $dark: #222;
@@ -13,20 +13,20 @@ $patreon: #f96955;
 $discord: #7289DA;
 
 $none: #777;
-$dev: #bd3e91;
-$mod: #5f2f8f;
-$forbidden: #a131e2;
+$dev: #c06aa8;
+$mod: #8b5ac4;
+$forbidden: #b36bff;
 
 $safe: #5a8f5a;
 $unsafe: #d25757;
 
-$border-color: #555;
-$focus-color: #50a5ff;
-$headers-color: #ddbb74;
-$grass-color: #90ee90;
+$border-color: #5c526b;
+$focus-color: #c6a4ff;
+$headers-color: #e6c5ff;
+$grass-color: #d8c4f0;
 
 $friends-color: #40bf19;
-$party-color: #50b5ff;
+$party-color: #b59aff;
 
 $gamepad-colors: (
 	"yellow": #e2a800,
@@ -56,9 +56,9 @@ $supporter-2: #ffa32b;
 $supporter-3: $gold;
 
 $chat-color: #ffffff;
-$chat-party: #94e3ff;
-$chat-whisper: #ffa1df;
-$chat-announcement: #F0E68C;
+$chat-party: #c2aaff;
+$chat-whisper: #f0a5dc;
+$chat-announcement: #ffe3a8;
 
 $chat-colors: (
 	system: color.adjust(#bbb, $lightness: 5%),
@@ -81,16 +81,16 @@ $enable-print-styles: false;
 $spacer: 16px;
 
 // body
-$body-bg: #333;
-$body-color: #eee;
+$body-bg: #2b2635;
+$body-color: #f2edf7;
 
-$inverse-bg: #eee;
-$inverse-color: #444;
+$inverse-bg: #f2edf7;
+$inverse-color: #342b40;
 
 $dark-bg: color.adjust($body-bg, $lightness: -7%);
 
 // links
-$link-color: #d88856;
+$link-color: #c5a2ff;
 $link-hover-color: color.adjust($link-color, $lightness: 15%);
 
 // fonts
