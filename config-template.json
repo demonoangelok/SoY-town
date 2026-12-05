@@ -57,7 +57,7 @@
       "flag": "",
       "flags": {
         "test": false,
-        "editor": false
+        "editor": true
       },
       "alert": ""
     },
