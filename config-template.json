@@ -90,7 +90,7 @@
         "test": true,
         "editor": true
       },
-      "alert": "18+"
+      "alert": ""
     }
   ]
 }
