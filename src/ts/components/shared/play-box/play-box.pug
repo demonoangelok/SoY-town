@@ -68,24 +68,24 @@
 
 .form-group(*ngIf="server?.offline")
 	.alert.alert-info(role="alert")
-		| Selected server is не в сети, try again later
+		| Выбранный сервер не в сети. Попробуй позже.
 
 .form-group(*ngIf="offline")
 	.alert.alert-info(role="alert")
-		| Server is не в сети, try again later
+		| Сервер не в сети. Попробуй позже.
 
 .form-group(*ngIf="protectionError && !offline")
 	.alert.alert-info(role="alert")
-		| Ошибка Cloudflare, #[button.btn.btn-sm.btn-outline-default((click)="reload()") перезагрузить] to continue.
+		| Ошибка Cloudflare, #[button.btn.btn-sm.btn-outline-default((click)="reload()") перезагрузить] чтобы продолжить.
 
 .form-group(*ngIf="updateWarning")
 	.alert.alert-warning(role="alert")
 		| Скоро сервер перезапустится для обновления и обслуживания.
-		| Сохранить your character to avoid losing any progress.
+		| Сохрани персонажа, чтобы не потерять изменения.
 
 .form-group(*ngIf="isBrowserOutdated")
 	.alert.alert-warning(role="alert")
-		button.close.float-right((click)="dismissOutdatedBrowser()" aria-label="Close" style="font-size: 20px;") &times;
+		button.close.float-right((click)="dismissOutdatedBrowser()" aria-label="Закрыть" style="font-size: 20px;") &times;
 		| Твой браузер устарел, из-за этого SoY Town может работать с ошибками.
 		| Убедись, что установлена последняя версия браузера.
 
