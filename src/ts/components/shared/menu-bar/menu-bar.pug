@@ -51,12 +51,12 @@ nav.navbar.navbar-expand.justify-content-end(role="navigation")
 					.dropdown-header(*ngIf="signUpProviders.length")
 						| Войти or sign up
 					button.dropdown-item(
-						*ngFor="let p of signUpProviders" (click)="signInTo(p)" title="Войти using {{p.name}}")
+						*ngFor="let p of signUpProviders" (click)="signInTo(p)" title="Войти через {{p.name}}")
 						fa-icon.mr-1([icon]="icon(p.id)" [fixedWidth]="true")
 						| {{p.name}}
 					.dropdown-header(*ngIf="signInProviders.length")
 						| Войти only
 					button.dropdown-item.sign-in-only(
-						*ngFor="let p of signInProviders" (click)="signInTo(p)" title="Войти using {{p.name}}")
+						*ngFor="let p of signInProviders" (click)="signInTo(p)" title="Войти через {{p.name}}")
 						fa-icon.mr-1([icon]="icon(p.id)" [fixedWidth]="true")
 						| {{p.name}}
