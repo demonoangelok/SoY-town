@@ -5,14 +5,14 @@ ng-template(#popover)
 			| {{notification.note}}
 	div
 		button.btn.btn-xs.btn-outline-danger.float-right(
-			*ngIf="ignoreButton" (click)="ignore()" tooltip="Ignore this player")
+			*ngIf="ignoreButton" (click)="ignore()" tooltip="Игнорировать игрока")
 			fa-icon([icon]="banIcon")
 		.notification-buttons
-			button.btn.btn-xs.btn-success(*ngIf="okButton" (click)="accept()") ok
-			button.btn.btn-xs.btn-success(*ngIf="yesButton" (click)="accept()") yes
-			button.btn.btn-xs.btn-success(*ngIf="acceptButton" (click)="accept()") accept
-			button.btn.btn-xs.btn-danger(*ngIf="noButton" (click)="reject()") no
-			button.btn.btn-xs.btn-danger(*ngIf="rejectButton" (click)="reject()") reject
+			button.btn.btn-xs.btn-success(*ngIf="okButton" (click)="accept()") хорошо
+			button.btn.btn-xs.btn-success(*ngIf="yesButton" (click)="accept()") да
+			button.btn.btn-xs.btn-success(*ngIf="acceptButton" (click)="accept()") принять
+			button.btn.btn-xs.btn-danger(*ngIf="noButton" (click)="reject()") нет
+			button.btn.btn-xs.btn-danger(*ngIf="rejectButton" (click)="reject()") отклонить
 
 .notification.cursor-pointer(
 	[popover]="popover" [isOpen]="isOpen" (contextmenu)="reject(); $event.preventDefault()"
