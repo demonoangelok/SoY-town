@@ -7,10 +7,9 @@ h1(focusTitle) О проекте
 		p Эта игра создана на основе #[a(href="https://pony.town") Pony Town]. Разработчики Pony Town не несут ответственности за SoY Town.
 
 		h2 Контакты
-		p По всем вопросам пишите на электронную почту #[b {{contactEmail}}]
-			span(*ngIf="contactDiscord")
-				|  или напишите #[b {{contactDiscord}}] в Discord
-			| .
+		p(*ngIf="contactEmail") По всем вопросам пишите на электронную почту #[b {{contactEmail}}].
+		p(*ngIf="contactDiscord") Или напишите #[b {{contactDiscord}}] в Discord.
+		p(*ngIf="!contactEmail && !contactDiscord") Контакты для связи пока не указаны.
 
 		h2 Технологии
 
