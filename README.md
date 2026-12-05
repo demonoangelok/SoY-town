@@ -1,4 +1,4 @@
-# Nusa Town
+# SoY Town
 
 ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
 ![Angular](https://img.shields.io/badge/angular-%23DD0031.svg?style=for-the-badge&logo=angular&logoColor=white)
@@ -6,11 +6,13 @@
 ![Pug](https://img.shields.io/badge/Pug-FFF?style=for-the-badge&logo=pug&logoColor=A86454)
 ![SASS](https://img.shields.io/badge/SASS-hotpink.svg?style=for-the-badge&logo=SASS&logoColor=white)
 
-> Technically, this repository can be used to build a Pony Town custom server, but our roadmap is committed to systematically refactoring the original logic in favor of Nusantara's local wisdom and tropical reality.
->
-> Buat developer Indonesia, silakan pelajari kodenya. Buat lu orang bule, mau ngapain di sini? Ikutan nyawit juga?
+SoY Town — русскоязычная браузерная игра, развиваемая на основе Nusa Town и старого открытого исходного кода Pony Town.
 
-<p align="center"><img src="public/images/nyawit_nih_orang.png" width="300" style="max-width: 100%;" alt="Orang Nyawit"></p>
+**Создательница:** ангелок · **Художница:** сода
+
+**[Открыть руководство по разработке SoY Town на русском](SOY_TOWN_RU.md)**
+
+Документация ниже унаследована от Nusa Town. Она описывает базовую архитектуру и может содержать настройки, которые ещё предстоит адаптировать для SoY Town.
 
 **Documentation Language:**
 - [English](#english)
@@ -18,7 +20,7 @@
 
 ---
 
-## English
+## Upstream documentation (English)
 
 A game of ponies building a town.
 
@@ -879,7 +881,7 @@ cd docker && docker-compose restart login  # restart specific service
 cd docker && docker-compose exec game-main node cli.js --addrole <account_id> superadmin
 ```
 
-## Bahasa Indonesia
+## Dokumentasi upstream (Bahasa Indonesia)
 
 Permainan kuda poni membangun kota.
 
