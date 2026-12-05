@@ -9,7 +9,7 @@
 			#searchInput type="search" [placeholder]="placeholder" [(ngModel)]="search" (input)="updatePonies()"
 			autocomplete="nope")
 		.input-group-append(*ngIf="tags.length" #tagsDropdown="ag-dropdown" dropdown)
-			button.btn.btn-secondary.rounded-right(dropdownToggle title="Search by tags")
+			button.btn.btn-secondary.rounded-right(dropdownToggle title="Поиск по тегам")
 				fa-icon([icon]="hashIcon")
 			.dropdown-menu.dropdown-menu-right.shadow.tag-list(*dropdownMenu)
 				button.dropdown-item(*ngFor="let tag of tags" (click)="search = tag; tagsDropdown.close(); updatePonies()")
@@ -26,4 +26,4 @@
 				span.character-desc.text-muted {{p.desc}}
 		li(*ngIf="canNew")
 			a.text-center(role="option" (click)="createNew()")
-				em new pony
+				em новый персонаж
