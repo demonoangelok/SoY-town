@@ -13,7 +13,7 @@
 						span.text-muted(*ngIf="hidden") не в сети
 						fa-icon.ml-2([icon]="cogIcon")
 					.dropdown-menu.dropdown-menu-right(*dropdownMenu)
-						button.dropdown-item((click)="setStatus('в сети')")
+						button.dropdown-item((click)="setStatus('online')")
 							fa-icon.mr-2.text-success([icon]="statusIcon" size="xs" [fixedWidth]="true")
 							| В сети
 						button.dropdown-item((click)="setStatus('invisible')")
@@ -24,7 +24,7 @@
 			.friends-item(
 				dropdown
 				*ngFor="let f of friends"
-				[ngClass]="f.в сети ? 'в сети' : 'не в сети'"
+				[ngClass]="f.online ? 'online' : 'offline'"
 				[useOutlet]="true"
 				[hookToCanvas]="true"
 				[focusOnOpen]="false"
@@ -34,8 +34,8 @@
 					.flex-grow-1.friends-item-details
 						.friends-item-name {{f.actualName}}&#160;
 						.friends-item-more
-							.text-success.float-right.ml-2(*ngIf="f.в сети") в сети
-							.text-muted.float-right.ml-2(*ngIf="!f.в сети") не в сети
+							.text-success.float-right.ml-2(*ngIf="f.online") в сети
+							.text-muted.float-right.ml-2(*ngIf="!f.online") не в сети
 							.text-muted.friends-item-account {{f.accountName}}
 				.friends-item-delete.d-flex.px-2.py-1(*ngIf="removing === f")
 					button.btn.btn-sm.btn-outline-success.flex-grow-1((click)="cancelУдалить(); $event.stopPropagation()")
@@ -44,8 +44,8 @@
 						| Подтвердить удаление
 				//- span.badge.badge-none.friends-item-server PG
 				.options-dropdown-menu.dropdown-menu(*dropdownMenu)
-					button.dropdown-item((click)="sendMessageTo(f)" [disabled]="!f.в сети") Написать личное сообщение
-					button.dropdown-item((click)="inviteToParty(f)" [disabled]="!f.в сети") Пригласить в группу
+					button.dropdown-item((click)="sendMessageTo(f)" [disabled]="!f.online") Написать личное сообщение
+					button.dropdown-item((click)="inviteToParty(f)" [disabled]="!f.online") Пригласить в группу
 					.dropdown-divider
 					button.dropdown-item((click)="remove(f)") Удалить
 		ng-template(#noДрузья)
