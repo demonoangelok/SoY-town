@@ -81,13 +81,13 @@ export const CONTRIBUTORS: Contributors[] = [
 		],
 		},
 		{
-		group: 'Программистs',
+		group: 'Программисты',
 		contributors: [
 		{ name: 'Ardo Zapp', links: ['https://github.com/ardo-zapp'] },
 		],
 		},
 		{
-		group: 'Художникs',
+		group: 'Художники',
 		contributors: [
 		{ name: 'Shino', links: ['https://www.deviantart.com/shinodage'] },
 		{ name: 'ChiraChan', links: ['https://www.deviantart.com/chiramii-chan', 'https://chirachan-art.tumblr.com/'] },
