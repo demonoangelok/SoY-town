@@ -8,8 +8,6 @@ git lfs install --local
 git lfs pull
 
 echo "Устанавливаем зависимости SoY Town..."
-corepack enable
-corepack prepare yarn@4.12.0 --activate
 yarn install --immutable
 
 echo "Готовим локальную базу и настройки..."
