@@ -1,147 +1,147 @@
 .modal-header.d-none.d-sm-block.d-none-for-low-height
 	h4.modal-title(labelledBy=".modal")
-		| Settings
+		| Настройки
 
 .modal-body.modal-checkboxes
 	tabset(type="pills")
-		tab(title="Game" [icon]="gameIcon")
+		tab(title="Игра" [icon]="gameIcon")
 			div(*tabContent)
 				.form-group
 					custom-checkbox(
 						[(checked)]="account.ignorePartyInvites"
-						help="Useful when other players bother you with unwanted party invites (does not apply to friends)")
-						| Ignore party invites
+						help="Полезно, если другие игроки присылают нежелательные приглашения в группу. Не действует для друзей.")
+						| Игнорировать приглашения в группу
 				.form-group
 					custom-checkbox(
 						[(checked)]="account.ignoreFriendInvites"
-						help="Useful when other players bother you with unwanted friend requests")
-						| Ignore friend requests
+						help="Полезно, если другие игроки присылают нежелательные запросы в друзья.")
+						| Игнорировать запросы в друзья
 				.form-group
 					custom-checkbox(
 						[(checked)]="account.seeThroughObjects"
-						help="Makes all obstacles transparent")
-						| See through obstacles
+						help="Делает все препятствия прозрачными.")
+						| Прозрачные препятствия
 				.form-group
 					custom-checkbox(
 						[(checked)]="browser.walkByDefault"
-						help="Uses walking speed by default and run when pressing shift key")
-						| Prefer walking to running
+						help="По умолчанию персонаж ходит, а при нажатии Shift бежит.")
+						| Предпочитать ходьбу бегу
 
-		tab(title="Graphics" [icon]="graphicsIcon")
+		tab(title="Графика" [icon]="graphicsIcon")
 			div(*tabContent)
 				.form-group
-					label#graphics-quality-label Graphics quality
+					label#graphics-quality-label Графика quality
 					div
 						slider-bar.mr-2.mb-2(
-							[(value)]="browser.graphicsQuality" [min]="0" [max]="maxGraphicsQuality" [step]="1"
+							[(value)]="browser.graphicsQuality" [min]="0" [max]="maxГрафикаQuality" [step]="1"
 							style="max-width: 300px" labelledBy="graphics-quality-label")
 						| {{graphicsQualityText}}
 				.form-group
 					custom-checkbox(
 						[(checked)]="browser.brightNight"
-						help="Increases brightness of the game at night and in dark areas")
-						| Brighter darkness
+						help="Повышает яркость игры ночью и в тёмных местах.")
+						| Осветлять темноту
 				.form-group
 					custom-checkbox(
 						[(checked)]="browser.powerSaving"
-						help="Reduces frame rate to extend battery life and reduce CPU overheating")
-						| Power saving mode
+						help="Снижает частоту кадров, чтобы продлить работу батареи и уменьшить нагрев процессора.")
+						| Энергосбережение
 				.form-group
 					custom-checkbox(
 						[(checked)]="browser.showStats"
-						help="Show rendering and network stats")
-						| Show statistics
+						help="Показывать статистику отрисовки и сети.")
+						| Показывать статистику
 				.form-group
 					custom-checkbox(
 						[(checked)]="browser.showFps"
-						help="Show FPS counter")
-						| Show FPS
+						help="Показывать FPS counter")
+						| Показывать FPS
 
-		tab(title="Chat" [icon]="chatIcon")
+		tab(title="Чат" [icon]="chatIcon")
 			div(*tabContent)
 				.form-group
 					custom-checkbox(
-						[(checked)]="account.showTypingIndicator") Show typing indicator
+						[(checked)]="account.showTypingIndicator") Показывать, когда игрок печатает
 					custom-checkbox(
-						[(checked)]="account.ignorePublicChat"
-						help="Don't show any public chat messages, only party chat and whispes will be visible")
-						| Hide all public chat messages
+						[(checked)]="account.ignorePublicЧат"
+						help="Не показывать публичные сообщения. Будут видны только сообщения группы и личные сообщения.")
+						| Скрыть все публичные сообщения
 				.form-group
 					custom-checkbox(
 						[(checked)]="account.ignoreNonFriendWhispers"
-						help="Don't show any whispers from players who are not on your friends list")
-						| Only allow whispers from friends
+						help="Не показывать личные сообщения от игроков, которых нет в списке друзей.")
+						| Разрешить личные сообщения только от друзей
 					.form-group
 				.form-group
-					label#chatlog-opacity-label Timestamp
+					label#chatlog-opacity-label Время сообщений
 					div
 						.btn-group.mb-2(btnCheckbox)
-								button.btn.btn-outline-secondary.d-sm-block([class.active]='!browser.timestamp' (click)='switchTimestamp()') None
-								button.btn.btn-outline-secondary.d-sm-block([class.active]='browser.timestamp === "12"' (click)='switchTimestamp("12")') 12-hour format
-								button.btn.btn-outline-secondary.d-sm-block([class.active]='browser.timestamp === "24"' (click)='switchTimestamp("24")') 24-hour format
-						small.form-text.text-muted.mt-0 Displays a timestamp in front of chatlog messages
+								button.btn.btn-outline-secondary.d-sm-block([class.active]='!browser.timestamp' (click)='switchВремя сообщений()') Нет
+								button.btn.btn-outline-secondary.d-sm-block([class.active]='browser.timestamp === "12"' (click)='switchВремя сообщений("12")') 12-часовой формат
+								button.btn.btn-outline-secondary.d-sm-block([class.active]='browser.timestamp === "24"' (click)='switchВремя сообщений("24")') 24-часовой формат
+						small.form-text.text-muted.mt-0 Показывает время перед сообщениями в журнале чата.
 
 				.form-group
-					label#chatlog-opacity-label Chatlog background opacity
+					label#chatlog-opacity-label Чатlog background opacity
 					div
 						slider-bar.mr-2(
 							[(value)]="account.chatlogOpacity" style="max-width: 300px" labelledBy="chatlog-opacity-label")
 						| {{(account.chatlogOpacity / 100) | percent}}
-					small.form-text.text-muted.mt-0 Changes chatlog background to make it more readable or less obtrusive.
+					small.form-text.text-muted.mt-0 Изменяет прозрачность фона журнала чата, чтобы его было удобнее читать.
 				.form-group
-					label#chatlog-range-label Chatlog range
+					label#chatlog-range-label Чатlog range
 					div
 						slider-bar.mr-2(
-							[(value)]="account.chatlogRange" [min]="minChatlogRange" [max]="maxChatlogRange" [step]="1"
-							(valueChange)="updateChatlogRange($event)" (changed)="finishChatlogRange()"
+							[(value)]="account.chatlogRange" [min]="minЧатlogRange" [max]="maxЧатlogRange" [step]="1"
+							(valueChange)="updateЧатlogRange($event)" (changed)="finishЧатlogRange()"
 							style="max-width: 300px" labelledBy="chatlog-range-label")
 						| {{chatlogRangeText}}
 					small.form-text.text-muted.mt-0
-						| Only show messages in chatlog from players near you (doesn't affect party chat or whispers).
+						| Показывать в журнале только сообщения игроков поблизости. Не влияет на чат группы и личные сообщения.
 
-		tab(title="Filters" [icon]="filtersIcon")
+		tab(title="Фильтры" [icon]="filtersIcon")
 			div(*tabContent)
 				.form-group
 					custom-checkbox(
 						[(checked)]="account.filterCyrillic"
-						help="Hide all messages containing Russian alphabet")
-						| Filter Russian chat
+						help="Скрывать все сообщения с кириллицей.")
+						| Фильтровать сообщения на русском
 				.form-group
 					custom-checkbox(
 						[(checked)]="account.filterSwearWords"
-						help="Censors swear words and other harmful phrases in the chat")
-						| Filter bad words
+						help="Заменять ругательства и другие нежелательные выражения в чате.")
+						| Фильтровать ругательства
 				.form-group
-					label.mb-1 Custom chat filter
+					label.mb-1 Свой фильтр чата
 					small.form-text.text-muted.mt-0.mb-2
-						| Space separated list of words to filter.
-						| All chat messages containing listed words will be hidden.
-						| Does not affect party chat or whispers from friends.
+						| Список слов для фильтрации через пробел.
+						| Все сообщения с указанными словами будут скрыты.
+						| Не влияет на чат группы и личные сообщения от друзей.
 					textarea.form-control(rows="5" [(ngModel)]="account.filterWords")
 
-		tab(title="Controls" [icon]="controlsIcon")
+		tab(title="Управление" [icon]="controlsIcon")
 			div(*tabContent)
 				.form-group
 					custom-checkbox(
-						[(checked)]="browser.disableGamepad"
-						help="Useful if gamepad controls are causing issues with the game")
-						| Disable gamepad controls
+						[(checked)]="browser.disableИграpad"
+						help="Полезно, если геймпад мешает нормальной работе игры.")
+						| Отключить управление геймпадом
 				.form-group
 					custom-checkbox(
 						[(checked)]="browser.disableFKeys"
-						help="Useful if you're using function keys in a way that conflicts with game controls")
-						| Disable function keys (F1-F12)
+						help="Полезно, если функциональные клавиши конфликтуют с управлением игры.")
+						| Отключить функциональные клавиши (F1–F12)
 
 .modal-footer.d-flex
 	button.btn.btn-wide.btn-outline-secondary.d-none.d-sm-block((click)="reset()")
-		| Reset
-	button.btn.btn-outline-secondary.d-none.d-sm-block((click)="export()" title="Export settings")
+		| Сбросить
+	button.btn.btn-outline-secondary.d-none.d-sm-block((click)="export()" title="Экспорт настроек")
 		fa-icon([icon]="exportIcon" [fixedWidth]="true")
-	button.btn.btn-outline-secondary.d-none.d-sm-block((click)="importFile.click()" title="Import settings")
+	button.btn.btn-outline-secondary.d-none.d-sm-block((click)="importFile.click()" title="Импорт настроек")
 		fa-icon([icon]="importIcon" [fixedWidth]="true")
 		input.d-none(#importFile type="file" (change)="import(importFile.files[0])")
 	.flex-grow-1
 	button.btn.btn-wide.btn-outline-secondary((click)="cancel()")
-		| Cancel
+		| Отмена
 	button.btn.btn-wide.btn-outline-secondary.ml-2((click)="ok()")
-		| OK
+		| Готово
