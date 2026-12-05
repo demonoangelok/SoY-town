@@ -9,7 +9,7 @@ ng-template(#actionsModal)
 
 .settings-box.unselectable
 	.dropdown(#dropdown="ag-dropdown" dropdown autoClose="outsideClick" [hookToCanvas]="true")
-		button.game-button.dropdown-toggle.no-arrow(dropdownToggle (click)="false" title="Settings")
+		button.game-button.dropdown-toggle.no-arrow(dropdownToggle (click)="false" title="Настройки")
 			fa-icon([icon]="cogIcon" [fixedWidth]="true")
 		.dropdown-menu.dropdown-menu-right.settings-box-menu(*dropdownMenu)
 			.dropdown-header.d-flex.justify-content-between.mb-1
@@ -17,13 +17,13 @@ ng-template(#actionsModal)
 				span.clock-display {{time}}
 			.dropdown-item.d-flex.mb-1
 				fa-icon.mr-2([icon]="searchIcon" [fixedWidth]="true")
-				.flex-grow-1 Scale (x{{scale}}) [{{scaleOptions.min}}-{{scaleOptions.max}}]
-				button.btn.btn-xs.btn-outline-secondary((click)="zoomOut()" aria-label="Zoom out")
+				.flex-grow-1 Масштаб (x{{scale}}) [{{scaleOptions.min}}-{{scaleOptions.max}}]
+				button.btn.btn-xs.btn-outline-secondary((click)="zoomOut()" aria-label="Уменьшить масштаб")
 					fa-icon([icon]="minusIcon" [fixedWidth]="true")
-				button.btn.btn-xs.btn-outline-secondary.ml-2((click)="zoomIn()" aria-label="Zoom in")
+				button.btn.btn-xs.btn-outline-secondary.ml-2((click)="zoomIn()" aria-label="Увеличить масштаб")
 					fa-icon([icon]="plusIcon" [fixedWidth]="true")
 			.dropdown-item.dropdown-item-static.mb-1
-				a((click)="toggleVolume()" title="Toggle sound")
+				a((click)="toggleVolume()" title="Включить или выключить звук")
 					fa-icon([icon]="volumeIcon" [fixedWidth]="true")
 					-//.flex-grow-1 Volume
 				slider-bar([(value)]="volume" [step]="1" (started)="volumeStarted()")
@@ -34,17 +34,17 @@ ng-template(#actionsModal)
 							fa-icon([icon]="forwardIcon" [fixedWidth]="true")
 			a.dropdown-item((click)="unhideAllHiddenPlayers()").mb-1
 				fa-icon.mr-2([icon]="emptyIcon" [fixedWidth]="true")
-				| Unhide players (temporary)
+				| Показать скрытых игроков (временно)
 			a.dropdown-item((click)="openSettings()").mb-1
 				fa-icon.mr-2([icon]="emptyIcon" [fixedWidth]="true")
-				| Settings
+				| Настройки
 			a.dropdown-item((click)="openActions()").mb-1
 				fa-icon.mr-2([icon]="emptyIcon" [fixedWidth]="true")
-				| Actions
+				| Действия
 			//-a.dropdown-item((click)="openInvites()" *ngIf="hasInvites")
 				fa-icon.mr-2([icon]="emptyIcon" [fixedWidth]="true")
-				| Manage invites
+				| Управление приглашениями
 			.dropdown-divider
 			a.dropdown-item((click)="leave()")
 				fa-icon.mr-2([icon]="signOutIcon" [fixedWidth]="true")
-				| Leave
+				| Выйти
