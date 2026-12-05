@@ -1,10 +1,10 @@
 .d-flex
-	select.form-control.w-50(placeholder="Day" [(ngModel)]="day" (ngModelChange)="change()")
-		option(disabled [ngValue]="0") Day
+	select.form-control.w-50(placeholder="День" [(ngModel)]="day" (ngModelChange)="change()")
+		option(disabled [ngValue]="0") День
 		option(*ngFor="let d of days" [ngValue]="d") {{d}}
-	select.form-control.ml-2(placeholder="Month" [(ngModel)]="month" (ngModelChange)="change()")
-		option(disabled [ngValue]="0") Month
+	select.form-control.ml-2(placeholder="Месяц" [(ngModel)]="month" (ngModelChange)="change()")
+		option(disabled [ngValue]="0") Месяц
 		option(*ngFor="let m of months; let i = index" [ngValue]="i + 1") {{m}}
-	select.form-control.ml-2.w-50(placeholder="Year" [(ngModel)]="year" (ngModelChange)="change()")
-		option(disabled [ngValue]="0") Year
+	select.form-control.ml-2.w-50(placeholder="Год" [(ngModel)]="year" (ngModelChange)="change()")
+		option(disabled [ngValue]="0") Год
 		option(*ngFor="let y of years" [ngValue]="y") {{y}}
