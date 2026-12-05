@@ -1,21 +1,21 @@
 ng-template(#descriptionTooltip)
 	.text-left
-		p Description and tags help you organize and search for your ponies.
-		p Use # tags to be able to quickly find specific ponies like #oc #winter or #unicorn
+		p Описание и теги помогают упорядочивать персонажей и находить их.
+		p Используй теги #, чтобы быстро находить персонажей, например #oc #winter или #unicorn.
 		p
-			| Use @ tags to sort your ponies. @top to put them at the start of the list, @end at the end,
-			| and @1 @2 @3 ... to order them manually.
+			| Используй теги @ для сортировки персонажей: @top помещает их в начало списка, @end в конец,
+			| а @1, @2, @3 и так далее задают порядок вручную.
 
 ng-template(#backgroundTooltip)
 	.text-left
-		p Sets the background color used in the preview for this character. The Reset button restores the default green.
+		p Задаёт цвет фона предпросмотра персонажа. Кнопка «Сбросить» возвращает стандартный зелёный цвет.
 
 page-loader(*ngIf="!playing")
 
 .row(*ngIf="!playing && !loading")
 	.col-lg-6.text-center
-		h1.sr-only(focusTitle) Characters
-		h2.sr-only Character selection
+		h1.sr-only(focusTitle) Персонажи
+		h2.sr-only Выбор персонажа
 		.mx-auto(style="max-width: 400px;")
 			discord-button.mb-3
 			visit-pt-button.mb-3
@@ -23,64 +23,64 @@ page-loader(*ngIf="!playing")
 			[(error)]="error" [newButton]="true" [removeButton]="true" [emojiButton]="true" (change)="updateMuzzles()"
 			(preview)="previewPony = $event")
 
-			.character-preview-box.mx-auto.my-3((fixToTop)="fixed = $event" [fixToTopOffset]="-40" [style.background]="info.previewBackground ? '#' + info.previewBackground : 'var(--grass-color)'")
+			.character-preview-box.mx-auto.my-3((fixToTop)="fixed = $event" [fixToTopOffset]="-40" [style.background]="info.previewФон ? '#' + info.previewФон : 'var(--grass-color)'")
 				character-preview(
-					#characterPreview [pony]="previewInfo" [state]="state" [scale]="previewScale" [noBackground]="true" [noShadow]="fixed"
+					#characterPreview [pony]="previewInfo" [state]="state" [scale]="previewScale" [noФон]="true" [noShadow]="fixed"
 					[name]="previewName" [tag]="previewTag" [extra]="previewExtra" style="z-index: 100")
 
 			.form-group.text-center
-				button.btn.btn-lg.btn-default([disabled]="!canDuplicate" (click)="duplicate()" aria-label="Duplicate character")
-					| Duplicate
-				button.btn.btn-lg.btn-default.ml-2([disabled]="!canRevert" (click)="revert()" aria-label="Revert changes")
-					| Revert
-				button.btn.btn-lg.btn-default.ml-2([disabled]="!canSave" (click)="save()" aria-label="Save character")
+				button.btn.btn-lg.btn-default([disabled]="!canДублировать" (click)="duplicate()" aria-label="Дублировать персонажа")
+					| Дублировать
+				button.btn.btn-lg.btn-default.ml-2([disabled]="!canВернуть" (click)="revert()" aria-label="Отменить изменения")
+					| Вернуть
+				button.btn.btn-lg.btn-default.ml-2([disabled]="!canSave" (click)="save()" aria-label="Сохранить персонажа")
 					| Save
 
-			play-box(label="Save & Play" [(error)]="error")
+			play-box(label="Сохранить и играть" [(error)]="error")
 			play-notice
 
 	.col-lg-6.character-tabs([setOutlineHidden]="!customOutlines" [class.character-tab-warning]="updateWarning")
-		h2.sr-only Character customization
-		tabset(type="pills" *ngIf="loaded" saveActiveTab="character-active-tab" label="Character customization")
+		h2.sr-only Настройка персонажа
+		tabset(type="pills" *ngIf="loaded" saveActiveTab="character-active-tab" label="Настройка персонажа")
 			tab(title="body")
 				.character-tab(*tabContent)
 					div(*ngIf="account?.supporter")
 						.row.form-group
 							label.col-sm-4.col-form-label.text-patreon
-								| Supporter options
+								| Настройки поддержки
 							.col-sm-8.text-muted.pt-2
-								custom-checkbox([(checked)]="pony.hideSupport") hide supporter tag
+								custom-checkbox([(checked)]="pony.hideSupport") скрыть значок поддержки
 						hr.my-2
 
 					.row.form-group
-						label.col-sm-4.col-form-label Advanced options
+						label.col-sm-4.col-form-label Дополнительные настройки
 						.col-sm-8.text-muted.pt-1
 							custom-checkbox([(checked)]="pony.respawnAtSpawn")
-								| always respawn at spawn point
+								| всегда возрождаться в точке появления
 							custom-checkbox([(checked)]="info.customOutlines")
-								| allow custom outlines
+								| разрешить настраиваемые контуры
 							custom-checkbox([(checked)]="info.freeOutlines" (checkedChange)="freeOutlinesChanged($event)")
-								| don't darken outlines
+								| не затемнять контуры
 							custom-checkbox(
 								[(checked)]="info.darkenLockedOutlines" [disabled]="!info.freeOutlines"
 								(checkedChange)="darkenLockedOutlinesChanged($event)")
-								| darken locked outlines
+								| затемнять заблокированные контуры
 
 					.row.form-group(*ngIf="debug")
-						label.col-sm-4.col-form-label Debug options
+						label.col-sm-4.col-form-label Отладка
 						.col-sm-8
-							button.btn.btn-sm.btn-default((click)="addBlush()") Add blush
+							button.btn.btn-sm.btn-default((click)="addBlush()") Добавить румянец
 
 					.row.form-group
-						label.col-sm-4.col-form-label Export/Import options
+						label.col-sm-4.col-form-label Экспорт и импорт
 						.col-sm-8
-							button.btn.btn-sm.btn-default((click)="exportPony()") Export pony
-							button.btn.btn-sm.btn-default.ml-1((click)="exportPonies()") Export all ponies
-							button.btn.btn-sm.btn-default.ml-1((click)="importFile.click()") Import ponies
+							button.btn.btn-sm.btn-default((click)="exportPony()") Экспортировать персонажа
+							button.btn.btn-sm.btn-default.ml-1((click)="exportPonies()") Экспортировать всех персонажей
+							button.btn.btn-sm.btn-default.ml-1((click)="importFile.click()") Импортировать персонажей
 							input.d-none(#importFile type="file" (change)="importPonies(importFile.files[0])")
 
 					.row.form-group
-						label.col-sm-4.col-form-label Preview scale
+						label.col-sm-4.col-form-label Масштаб предпросмотра
 						.col-sm-8
 							select.form-control#preview-scale((change)="changed()" [(ngModel)]="previewScale")
 								option([ngValue]="1") x1
@@ -89,13 +89,13 @@ page-loader(*ngIf="!playing")
 								option([ngValue]="4") x4
 
 					.row.form-group
-						label.col-sm-4.col-form-label(for="preview-background") Background
+						label.col-sm-4.col-form-label(for="preview-background") Фон
 							fa-icon.text-muted.ml-2([icon]="infoIcon" [tooltip]="backgroundTooltip" containerClass="tooltip-desc")
 						.col-sm-8
 							.input-group(style="max-width: 240px")
-								color-picker(type="text" id="preview-background" [(color)]="info.previewBackground" (colorChange)="changed()")
+								color-picker(type="text" id="preview-background" [(color)]="info.previewФон" (colorChange)="changed()")
 								.input-group-append
-									button.btn.btn-default(type="button" (click)="resetBackground()" aria-label="Reset background") Reset
+									button.btn.btn-default(type="button" (click)="resetФон()" aria-label="Сбросить фон") Сбросить
 
 					//-.row.form-group
 						label.col-sm-4.col-form-label Effects
@@ -112,7 +112,7 @@ page-loader(*ngIf="!playing")
 								| Hearts
 
 					.row.form-group
-						label#social-site-label.col-sm-4.col-form-label Show social site
+						label#social-site-label.col-sm-4.col-form-label Показывать соцсеть
 						.col-sm-8
 							.dropdown.btn-group(dropdown)
 								button.btn.btn-default.dropdown-toggle(
@@ -129,7 +129,7 @@ page-loader(*ngIf="!playing")
 										strong {{s.name}}
 
 							.dropdown.btn-group.ml-1(dropdown *ngIf="tags.length > 1")
-								button.btn.btn-default.dropdown-toggle(dropdownToggle aria-label="Show tag")
+								button.btn.btn-default.dropdown-toggle(dropdownToggle aria-label="Показать тег")
 									span.badge(*ngIf="tag.id" [ngClass]="'badge-' + tag.className") {{tag.id}}
 									strong(*ngIf="!tag.id") {{tag.name}}
 								.dropdown-menu(*dropdownMenu)
@@ -138,11 +138,11 @@ page-loader(*ngIf="!playing")
 										strong(*ngIf="!t.id") {{t.name}}
 
 							#social-site-help.text-muted.mt-1
-								| Shows social site next to your name to prove to others that it's your account.
+								| Показывает значок соцсети рядом с именем, чтобы другие могли убедиться, что это твой аккаунт.
 
 					.row.form-group
 						label.col-sm-4.col-form-label(for="description")
-							| Description
+							| Описание
 							fa-icon.text-muted.ml-2([icon]="infoIcon" [tooltip]="descriptionTooltip" containerClass="tooltip-desc")
 						.col-sm-8
 							input.form-control#description(
@@ -150,13 +150,13 @@ page-loader(*ngIf="!playing")
 
 					.row.form-group
 						.col-sm-4.col-lock-box
-							label(for="frame-input") Animation
-							check-box.lock-box([icon]="playIcon" [(checked)]="playAnimation" label="Play animation")
+							label(for="frame-input") Анимация
+							check-box.lock-box([icon]="playIcon" [(checked)]="playАнимация" label="Воспроизводить анимацию")
 						.col-sm-8
 							.input-group
 								input.form-control#frame-input(
-									type="number" [(ngModel)]="state.animationFrame" [disabled]="playAnimation" min="0"
-									title="Animation frame" aria-label="Animation frame")
+									type="number" [(ngModel)]="state.animationFrame" [disabled]="playАнимация" min="0"
+									title="Анимация frame" aria-label="Анимация frame")
 
 								.input-group-append.dropdown(*ngIf="canSaveFiles" dropdown)
 									button.btn.btn-default.dropdown-toggle(dropdownToggle *ngIf="canExport" aria-label="Export / Import")
@@ -169,42 +169,42 @@ page-loader(*ngIf="!playing")
 
 								.input-group-append.dropdown(dropdown)
 									button.btn.btn-default(
-										*ngIf="canSaveFiles" (click)="export(activeAnimation)" title="Save as PNG" aria-label="Save as PNG")
+										*ngIf="canSaveFiles" (click)="export(activeАнимация)" title="Сохранить как PNG" aria-label="Сохранить как PNG")
 										fa-icon([icon]="saveIcon")
 									button.btn.btn-default.dropdown-toggle(dropdownToggle style="min-width: 80px")
-										strong {{animations[activeAnimation]().name}}
+										strong {{animations[activeАнимация]().name}}
 									.dropdown-menu.dropdown-menu-right(*dropdownMenu)
-										a.dropdown-item(*ngFor="let a of animations; let i = index" (click)="setActiveAnimation(i)")
+										a.dropdown-item(*ngFor="let a of animations; let i = index" (click)="setActiveАнимация(i)")
 											| {{a().name}}
 
 					hr
 					fill-outline(
-						label="Body color" [(fill)]="info.coatFill" [(outline)]="info.coatOutline"
+						label="Цвет тела" [(fill)]="info.coatFill" [(outline)]="info.coatOutline"
 						[(outlineLocked)]="info.lockCoatOutline" [outlineHidden]="!customOutlines" (change)="changed()")
 					hr
 					set-selection(
-						label="Horn" [base]="coatFill" [set]="info.horn" [sets]="horns" [compact]="true" (change)="changed()"
+						label="Рог" [base]="coatFill" [set]="info.horn" [sets]="horns" [compact]="true" (change)="changed()"
 						[darken]="darken")
 					hr
 					.row.form-group
-						label.col-sm-4.col-form-label Magic color
+						label.col-sm-4.col-form-label Цвет магии
 						.col-sm-8
-							color-picker([(color)]="info.magicColor" label="Magic color")
+							color-picker([(color)]="info.magicColor" label="Цвет магии")
 					hr
 					set-selection(
-						label="Wings" [base]="coatFill" [set]="info.wings" [sets]="wings" [compact]="true" (change)="changed()"
+						label="Крылья" [base]="coatFill" [set]="info.wings" [sets]="wings" [compact]="true" (change)="changed()"
 						[darken]="darken")
 					hr
 					set-selection(
-						label="Ears" [base]="coatFill" [set]="info.ears" [sets]="ears" [compact]="true" (change)="changed()"
+						label="Уши" [base]="coatFill" [set]="info.ears" [sets]="ears" [compact]="true" (change)="changed()"
 						[darken]="darken")
 					hr
 					set-selection(
-						label="Front hooves" [base]="coatFill" [set]="info.frontHooves" [sets]="frontHooves" [compact]="true"
+						label="Передние копыта" [base]="coatFill" [set]="info.frontHooves" [sets]="frontHooves" [compact]="true"
 						[darken]="darken" (change)="changed()")
 					hr
 					set-selection(
-						label="Back hooves" [base]="hoovesFill" [set]="info.backHooves" [sets]="backHooves" [compact]="true"
+						label="Задние копыта" [base]="hoovesFill" [set]="info.backHooves" [sets]="backHooves" [compact]="true"
 						[darken]="darken" (change)="changed()")
 					hr
 					butt-mark-editor([info]="info" [state]="buttMarkState")
@@ -212,11 +212,11 @@ page-loader(*ngIf="!playing")
 			tab(title="mane")
 				.character-tab(*tabContent)
 					set-selection(
-						label="Mane" [base]="maneFill" [set]="info.mane" [sets]="manes" [nonLockable]="true"
+						label="Грива" [base]="maneFill" [set]="info.mane" [sets]="manes" [nonLockable]="true"
 						[darken]="darken" (change)="changed()")
 					hr
 					set-selection(
-						label="Back mane" [base]="maneFill" [set]="info.backMane" [sets]="backManes"
+						label="Задняя грива" [base]="maneFill" [set]="info.backГрива" [sets]="backГриваs"
 						[darken]="darken" (change)="changed()")
 
 			tab(title="tail")
