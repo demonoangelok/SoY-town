@@ -1,5 +1,5 @@
 doctype html
-html(lang="en")
+html(lang="ru")
 	head
 		meta(charset="utf-8")
 		meta(name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no")
@@ -62,9 +62,9 @@ html(lang="en")
 		pony-town-app
 			#loading
 				img(src=loadingImage alt="")
-				div Loading
+				div Загрузка
 				p.loading-error
-					| Could not load the game, #[a.loading-error-btn(href="/reset.html") reload] to continue.
+					| Не удалось загрузить игру. Нажми #[a.loading-error-btn(href="/reset.html") «перезагрузить»], чтобы попробовать снова.
 
 		if oauthProviders
 			script#oauth-providers(type="application/json")!=JSON.stringify(oauthProviders)
