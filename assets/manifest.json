@@ -3,8 +3,8 @@
   "short_name": "Nusa Town",
   "start_url": "/",
   "scope": "/",
-  "theme_color": "#5b6ee1",
-  "background_color": "#5b6ee1",
+  "theme_color": "#8f70c7",
+  "background_color": "#8f70c7",
   "display": "standalone",
   "icons": [
     {
