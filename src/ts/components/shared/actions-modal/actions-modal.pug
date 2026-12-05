@@ -26,7 +26,7 @@
 					div([class.inactive-tab]="activeTab !== 'right-eye'")
 						sprite-selection(
 							[(selected)]="eyeRight" [sprites]="eyesRight" [fill]="eyeColor"
-							[circle]="coatFill" [reverseДополнительно]="true" [skip]="1"
+							[circle]="coatFill" [reverseExtra]="true" [skip]="1"
 							[invisible]="tabIndex !== 1 || activeTab !== 'right-eye'"
 							(selectedChange)="changed(lockEyes)")
 
@@ -35,7 +35,7 @@
 							| Как справа
 						sprite-selection(
 							[(selected)]="eyeLeft" [sprites]="eyesLeft" [fill]="eyeColor" [disabled]="lockEyes"
-							[circle]="coatFill" [reverseДополнительно]="true" [skip]="1"
+							[circle]="coatFill" [reverseExtra]="true" [skip]="1"
 							[invisible]="tabIndex !== 1 || activeTab !== 'left-eye'"
 							(selectedChange)="changed(lockEyes)")
 
@@ -50,13 +50,13 @@
 						sprite-selection.mb-2(
 							[(selected)]="irisRight" [sprites]="irisesRight" [fill]="eyeColor"
 							[invisible]="tabIndex !== 1 || activeTab !== 'extra'"
-							[circle]="coatFill" [reverseДополнительно]="true" (selectedChange)="changed(lockEyes)")
+							[circle]="coatFill" [reverseExtra]="true" (selectedChange)="changed(lockEyes)")
 						custom-checkbox([(checked)]="lockIrises" (checkedChange)="changed(lockEyes)")
 							| Как справа
 						sprite-selection.mt-2(
 							[(selected)]="irisLeft" [sprites]="irisesLeft" [fill]="eyeColor" [disabled]="lockIrises"
 							[invisible]="tabIndex !== 1 || activeTab !== 'extra'"
-							[circle]="coatFill" [reverseДополнительно]="true" (selectedChange)="changed(lockEyes)")
+							[circle]="coatFill" [reverseExtra]="true" (selectedChange)="changed(lockEyes)")
 						.d-flex.flex-wrap.mt-3
 							label.text-muted.mr-3 Другие параметры
 							custom-checkbox([(checked)]="blush" (checkedChange)="changed(lockEyes)") Румянец
@@ -93,7 +93,7 @@
 					input.form-control(
 						placeholder="имя объекта" [(ngModel)]="entityName" (ngModelChange)="updateEntity()" style="max-width: 200px;")
 				.d-flex.flex-wrap(style="height: 250px; overflow-y: scroll")
-					action-button(*ngFor="let a of entityДействия" [draggableItem]="a" [action]="a")
+					action-button(*ngFor="let a of entityActions" [draggableItem]="a" [action]="a")
 
 .modal-footer.d-flex
 	.flex-grow-1
