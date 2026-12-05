@@ -22,12 +22,12 @@ nav.navbar.navbar-expand.justify-content-end(role="navigation")
 					.dropdown-item.d-flex.align-items-center
 						.flex-grow-1.mr-3 Статус:
 						.dropdown(dropdown style="width: 65px;")
-							button.в сети-не в сети.no-highlight.p-0.dropdown-toggle.no-arrow(dropdownToggle)
+							button.online-offline.no-highlight.p-0.dropdown-toggle.no-arrow(dropdownToggle)
 								span.text-success(*ngIf="!hidden") в сети
 								span.text-muted(*ngIf="hidden") не в сети
 								fa-icon.ml-2([icon]="cogIcon")
 							.dropdown-menu.dropdown-menu-right(*dropdownMenu)
-								button.dropdown-item((click)="setStatus('в сети')")
+								button.dropdown-item((click)="setStatus('online')")
 									fa-icon.mr-2.text-success([icon]="statusIcon" size="xs" [fixedWidth]="true")
 									| В сети
 								button.dropdown-item((click)="setStatus('invisible')")
