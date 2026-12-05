@@ -7,8 +7,8 @@
 	.input-group-prepend(*ngIf="emojiButton", style="position: relative;")
 		button.btn.btn-default.character-emoji-button(
 			(click)="toggleEmojiBox()",
-			aria-label="Emoji picker",
-			title="Emoji picker",
+			aria-label="Выбор эмодзи",
+			title="Выбор эмодзи",
 			style="padding-top: 1px; padding-bottom: 0;"
 		)
 			emote-box([emote]="btnEmoji")
@@ -27,8 +27,8 @@
 		type="text",
 		[(ngModel)]="pony.name",
 		[maxlength]="maxNameLength",
-		placeholder="Name of your character",
-		aria-label="Name of your character"
+		placeholder="Имя персонажа",
+		aria-label="Имя персонажа"
 	)
 
 	//- ========================
@@ -39,15 +39,15 @@
 			*ngIf="newButton",
 			(click)="createNew()",
 			[disabled]="!canNew",
-			aria-label="Create New character"
-		) new
+			aria-label="Создать персонажа"
+		) создать
 
 		button.btn.btn-default(
 			*ngIf="editButton",
 			(click)="edit()",
 			[disabled]="!canEdit",
-			aria-label="Edit character"
-		) edit
+			aria-label="Изменить персонажа"
+		) изменить
 
 		.dropdown(
 			dropdown,
@@ -59,7 +59,7 @@
 				[ngClass]="removeButton ? 'btn-no-round' : 'btn-no-round-left'",
 				[disabled]="!hasPonies || joining",
 				dropdownToggle,
-				aria-label="Select character"
+				aria-label="Выбрать персонажа"
 			)
 
 			character-list.dropdown-menu(
@@ -78,16 +78,16 @@
 			*ngIf="removeButton && !removing",
 			(click)="remove()",
 			[disabled]="!canRemove",
-			tooltip="Delete pony",
-			aria-label="Delete pony"
+			tooltip="Удалить персонажа",
+			aria-label="Удалить персонажа"
 		)
 			fa-icon([icon]="deleteIcon", [fixedWidth]="true")
 
 		button.btn.btn-danger.cancel-remove-button(
 			*ngIf="removing",
 			(click)="cancelRemove()",
-			tooltip="Cancel delete",
-			aria-label="Cancel delete"
+			tooltip="Отменить удаление",
+			aria-label="Отменить удаление"
 		)
 			fa-icon([icon]="removeIcon", [fixedWidth]="true")
 
@@ -95,7 +95,7 @@
 			*ngIf="removing",
 			(click)="confirmRemove()",
 			[disabled]="!canRemove",
-			tooltip="Confirm delete",
-			aria-label="Confirm delete"
+			tooltip="Подтвердить удаление",
+			aria-label="Подтвердить удаление"
 		)
 			fa-icon([icon]="confirmIcon", [fixedWidth]="true")
