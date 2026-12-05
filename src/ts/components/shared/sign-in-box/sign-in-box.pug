@@ -1,10 +1,10 @@
 .sign-in-box.mx-auto.text-center
 	p.lead
-		| Sign in with your social site account
+		| Войди через аккаунт социальной сети
 
 	div(*ngIf="signUpProviders.length")
 		.sign-in-heading
-			span(aria-hidden="true") Sign in #[i or] sign up
+			span(aria-hidden="true") Вход #[i или] регистрация
 
 		.sign-in-box-providers
 			button.btn.btn-lg.btn-dark(
@@ -12,15 +12,15 @@
 				(click)="signInTo(p)"
 				[class.disabled]="p.disabled"
 				[style.border-bottom-color]="p.color"
-				title="Sign in using {{p.name}}")
+				title="Войти через {{p.name}}")
 				fa-icon([icon]="icon(p.id)" [fixedWidth]="true" size="lg")
-				.sr-only Sign in or sign up using {{p.name}}
+				.sr-only Войти или зарегистрироваться через {{p.name}}
 
 	div(*ngIf="signInProviders.length")
 		.sign-in-heading
-			span(aria-hidden="true") Sign in #[i only]
+			span(aria-hidden="true") Только вход
 
-		.text-muted.mb-3 (You #[b cannot] use these social sites to create new account)
+		.text-muted.mb-3 (Через эти сервисы #[b нельзя] создать новый аккаунт)
 
 		.sign-in-box-providers.sign-in-only
 			button.btn.btn-lg.btn-dark(
@@ -28,16 +28,16 @@
 				(click)="signInTo(p)"
 				[class.disabled]="p.disabled"
 				[style.border-bottom-color]="p.color"
-				title="Sign in using {{p.name}}")
+				title="Войти через {{p.name}}")
 				fa-icon([icon]="icon(p.id)" [fixedWidth]="true" size="lg")
-				.sr-only Sign in using {{p.name}}
+				.sr-only Войти через {{p.name}}
 
 	div(*ngIf="local")
 		.btn-group.dropdown(dropdown)
 			button.btn.btn-lg.btn-dark.dropdown-toggle(dropdownToggle)
-				| Mock login
+				| Тестовый вход
 			.dropdown-menu(*dropdownMenu)
-				a.dropdown-item(href="/auth/local?password=x&username=111111111111111111111111" target="_self") Superadmin
-				a.dropdown-item(href="/auth/local?password=x&username=222222222222222222222222" target="_self") Admin
-				a.dropdown-item(href="/auth/local?password=x&username=333333333333333333333333" target="_self") Moderator
-				a.dropdown-item(href="/auth/local?password=x&username=444444444444444444444444" target="_self") User
+				a.dropdown-item(href="/auth/local?password=x&username=111111111111111111111111" target="_self") Главный администратор
+				a.dropdown-item(href="/auth/local?password=x&username=222222222222222222222222" target="_self") Администратор
+				a.dropdown-item(href="/auth/local?password=x&username=333333333333333333333333" target="_self") Модератор
+				a.dropdown-item(href="/auth/local?password=x&username=444444444444444444444444" target="_self") Игрок
