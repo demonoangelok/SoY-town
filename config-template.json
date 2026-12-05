@@ -1,9 +1,9 @@
 {
   "title": "SoY Town",
-  "discordLink": "<LINK_TO_DISCORD_INVITE>",
-  "twitterLink": "<LINK_TO_TWITTER>",
-  "contactEmail": "your_contact_email@example.com",
-  "contactDiscord": "your_contact_discord#0000",
+  "discordLink": "",
+  "twitterLink": "",
+  "contactEmail": "",
+  "contactDiscord": "",
   "wdsUrl": "http://localhost:8091",
   "sw": true,
   "noindex": false,
@@ -29,16 +29,16 @@
   "db": "mongodb://<username>:<password>@localhost:27017/<database_name>",
   "oauth": {
     "google": {
-      "clientID": "<CLIENT_ID_HERE>",
-      "clientSecret": "<CLIENT_SECERET_HERE>"
+      "clientID": "",
+      "clientSecret": ""
     },
     "github": {
-      "clientID": "<CLIENT_ID_HERE>",
-      "clientSecret": "<CLIENT_SECERET_HERE>"
+      "clientID": "",
+      "clientSecret": ""
     },
     "discord": {
-      "clientID": "<CLIENT_ID_HERE>",
-      "clientSecret": "<CLIENT_SECERET_HERE>"
+      "clientID": "",
+      "clientSecret": ""
     }
   },
   "season": "spring",
@@ -67,8 +67,8 @@
       "wsPort": 10094,
       "path": "/s01/ws",
       "local": "localhost:8094",
-      "name": "Safe Server [PG]",
-      "desc": "Safe speaking server, Adult topic not allowed",
+      "name": "Тихий сервер [PG]",
+      "desc": "Спокойное общение без грубостей и тем для взрослых.",
       "season": "summer",
       "holiday": "none",
       "flag": "",
@@ -83,8 +83,8 @@
       "wsPort": 10095,
       "path": "/s02/ws",
       "local": "localhost:8095",
-      "name": "Dev server",
-      "desc": "Development server",
+      "name": "Тестовый сервер",
+      "desc": "Здесь проверяются новые и экспериментальные функции.",
       "flag": "test",
       "flags": {
         "test": true,
