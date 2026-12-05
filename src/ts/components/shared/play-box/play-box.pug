@@ -1,12 +1,12 @@
 .form-group(*ngIf="hasTooManyPonies")
 	.alert.alert-warning(role="alert")
-		| You have more than the allowed number of {{characterLimit}} ponies, the additional ones may get deleted.
-		| Remove some of your unused ponies to prevent losing the ones you want to keep.
+		| У тебя больше персонажей, чем разрешено ({{characterLimit}}). Лишние персонажи могут быть удалены.
+		| Удали неиспользуемых персонажей, чтобы не потерять тех, которые хочешь оставить.
 
 .form-group(*ngIf="isMarkedForMultiples")
 	.alert.alert-warning(role="alert")
-		| Your account has been flagged for creating multiple accounts.
-		| Creating more accounts may result in a permanent ban.
+		| Твой аккаунт помечен из-за создания нескольких учётных записей.
+		| Создание новых аккаунтов может привести к постоянной блокировке.
 
 .form-group(*ngIf="accountAlert")
 	.alert.alert-warning(role="alert")
@@ -18,18 +18,18 @@
 
 .form-group(*ngIf="isAndroidBrowser")
 	.alert.alert-warning(role="alert")
-		| Your browser is outdated and is not able to correctly run nusatown.xyz.
-		| Please install a different browser to be able to play the game.
+		| Твой браузер устарел и не может правильно запустить SoY Town.
+		| Установи другой браузер, чтобы играть.
 
 .form-group(*ngIf="model.missingBirthdate && !birthdateSet && requestBirthdate")
 	.alert.alert-warning.text-left(role="alert")
 		label(for="birthdate")
-			| Set your date of birth
+			| Укажи дату рождения
 		date-picker([(date)]="birthdate")
 		.mt-2.text-right
-			button.btn.btn-default.px-4((click)="saveBirthdate()") Save
+			button.btn.btn-default.px-4((click)="saveBirthdate()") Сохранить
 		p.mb-0.mt-2
-			| Please fill-in your #[b date of birth] in order to not lose access to the game in future updates.
+			| Укажи #[b дату рождения], чтобы не потерять доступ к игре в будущих обновлениях.
 
 .form-group.dropdown(dropdown)
 	.btn-group.d-flex
@@ -37,20 +37,20 @@
 			#playButton (click)="joining ? cancel() : play()" [disabled]="!canPlay && !joining")
 			div(*ngIf="joining")
 				fa-icon.mr-1([icon]="spinnerIcon" [spin]="true")
-				| Cancel
+				| Отмена
 			div(*ngIf="!joining && server")
 				| #[strong {{label || 'Play'}}] on #[span {{server.name}}]
 			.text-faded(*ngIf="!joining && !server")
-				| select server to play
+				| выбери сервер для игры
 		button.btn.btn-lg.btn-success.flex-grow-0.dropdown-toggle(
-			dropdownToggle aria-label="select server" [disabled]="joining" style="position: relative")
+			dropdownToggle aria-label="выбрать сервер" [disabled]="joining" style="position: relative")
 
 	.dropdown-menu.w-100(*dropdownMenu style="overflow: hidden")
 		button.dropdown-item(*ngFor="let s of servers" (click)="server = s; playButton.focus()")
 			div
 				.float-right(style="position: relative;")
-					.text-unsafe(*ngIf="s.offline") #[span.sr-only server] offline
-					.text-muted(*ngIf="!s.offline") online #[span.sr-only players] ({{s.online}})
+					.text-unsafe(*ngIf="s.не в сети") #[span.sr-only server] не в сети
+					.text-muted(*ngIf="!s.не в сети") в сети #[span.sr-only players] ({{s.в сети}})
 				.flag.mr-2(*ngFor="let f of s.countryFlags" [ngClass]="'flag-' + f")
 				fa-icon.text-muted.mr-2(*ngIf="!hasFlag(s)" [icon]="getIcon(s)" size="lg")
 				strong {{s.name}}
@@ -58,64 +58,64 @@
 
 .form-group.text-left.text-muted.server-alert(*ngIf="server?.alert === '18+'")
 	fa-icon.float-left.p-2([icon]="warningIcon" size="2x")
-	| By playing on this server you confirm that you are over 18 years old and you take no issue
-	| with seeing adult topics.
+	| Играя на этом сервере, ты подтверждаешь, что тебе уже исполнилось 18 лет и ты не против
+	| встречать материалы для взрослых.
 
 .form-group.text-left.text-info.server-alert(*ngIf="server?.alert === 'test'")
 	fa-icon.float-left.p-2([icon]="infoIcon" size="2x")
-	| Supporter test server: Here you can try experimental and unfinished features that we're working on.
-	| Keep in mind everything is subject to change.
+	| Тестовый сервер: здесь можно попробовать экспериментальные и незаконченные функции.
+	| Помни, что всё это может измениться.
 
-.form-group(*ngIf="server?.offline")
+.form-group(*ngIf="server?.не в сети")
 	.alert.alert-info(role="alert")
-		| Selected server is offline, try again later
+		| Selected server is не в сети, try again later
 
-.form-group(*ngIf="offline")
+.form-group(*ngIf="не в сети")
 	.alert.alert-info(role="alert")
-		| Server is offline, try again later
+		| Server is не в сети, try again later
 
-.form-group(*ngIf="protectionError && !offline")
+.form-group(*ngIf="protectionError && !не в сети")
 	.alert.alert-info(role="alert")
-		| Cloudflare error, #[button.btn.btn-sm.btn-outline-default((click)="reload()") reload] to continue.
+		| Ошибка Cloudflare, #[button.btn.btn-sm.btn-outline-default((click)="перезагрузить()") перезагрузить] to continue.
 
 .form-group(*ngIf="updateWarning")
 	.alert.alert-warning(role="alert")
-		| Server will restart shortly for updates and maintenance.
-		| Save your character to avoid losing any progress.
+		| Скоро сервер перезапустится для обновления и обслуживания.
+		| Сохранить your character to avoid losing any progress.
 
 .form-group(*ngIf="isBrowserOutdated")
 	.alert.alert-warning(role="alert")
 		button.close.float-right((click)="dismissOutdatedBrowser()" aria-label="Close" style="font-size: 20px;") &times;
-		| Your browser is outdated and is known to have issues running nusatown.xyz.
-		| Make sure you have latest version installed.
+		| Твой браузер устарел, из-за этого SoY Town может работать с ошибками.
+		| Убедись, что установлена последняя версия браузера.
 
-.form-group(*ngIf="invalidVersion && !offline")
+.form-group(*ngIf="invalidVersion && !не в сети")
 	.alert.alert-danger(role="alert")
-		| Your client version is outdated, #[button.btn.btn-sm.btn-outline-default((click)="reload()") reload] to be able to play.
+		| Версия игры устарела, #[button.btn.btn-sm.btn-outline-default((click)="перезагрузить()") перезагрузить] чтобы продолжить игру.
 
 .form-group(*ngIf="isAccessError")
 	.alert.alert-danger(role="alert")
-		| You're no longer signed-in, #[button.btn.btn-sm.btn-outline-default((click)="reload()") reload] to be able to sign-in again.
+		| Ты больше не вошла в аккаунт, #[button.btn.btn-sm.btn-outline-default((click)="перезагрузить()") перезагрузить] чтобы снова войти.
 
 .form-group(*ngIf="failedToLoadImages")
 	.alert.alert-danger(role="alert")
-		| Failed to load game assets, #[button.btn.btn-sm.btn-outline-default((click)="hardReload()") reload] to retry.
+		| Не удалось загрузить игровые ресурсы, #[button.btn.btn-sm.btn-outline-default((click)="hardReload()") перезагрузить] чтобы попробовать снова.
 
 .form-group(*ngIf="isWebGLError")
 	.alert.alert-danger(role="alert")
-		| Failed to create WebGL context. Your graphics card drivers or browser are outdated or graphics
-		| acceleration is disabled. Go to #[a.alert-link(href="http://webglreport.com/" tabindex) WebGL Report] to
-		| check WebGL support in your browser.
+		| Не удалось запустить WebGL. Возможно, драйверы видеокарты или браузер устарели либо
+		| отключено графическое ускорение. Открой #[a.alert-link(href="http://webglreport.com/" tabindex) отчёт WebGL], чтобы
+		| проверить поддержку WebGL в браузере.
 
 .form-group(*ngIf="isBrowserError")
 	.alert.alert-danger(role="alert")
-		| Your browser is outdated, make sure you have the latest version installed.
+		| Твой браузер устарел. Установи последнюю версию.
 
 .form-group(*ngIf="isOtherError")
 	.alert.alert-danger(role="alert")
 		| {{error}}
 
 .form-group.text-left.text-large(*ngIf="server")
-	h5 Server rules
+	h5 Правила сервера
 	p.text-muted.list-rules
 		| {{server.desc}}
