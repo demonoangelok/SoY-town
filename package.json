@@ -1,7 +1,7 @@
 {
-  "name": "nusa-town",
+  "name": "soy-town",
   "version": "0.2.0",
-  "description": "A game of ponies building a town",
+  "description": "Игровой мир SoY Town",
   "main": "pony-town.js",
   "scripts": {
     "start": "node pony-town.js --login --admin --game",
