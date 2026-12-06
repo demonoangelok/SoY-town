@@ -67,13 +67,18 @@ function getServiceWorker() {
 	}
 }
 
+mongoose.connection.on('connected', () => logger.info('MongoDB connected'));
+mongoose.connection.on('error', (error: any) => logger.error('MongoDB connection error', error));
+
 mongoose.connect(config.db, {
 	//reconnectTries: Number.MAX_VALUE,
 	useNewUrlParser: true,
 	useCreateIndex: true,
 	useFindAndModify: false,
 	useUnifiedTopology: true,
-});
+	serverSelectionTimeoutMS: 8000,
+	connectTimeoutMS: 8000,
+}).catch((error: any) => logger.error('MongoDB initial connection failed', error));
 
 const MongoStore = connectMongo(expressSession);
 const app = express();
@@ -400,7 +405,43 @@ app.use((err: any, req: any, res: express.Response, next: any) => {
 	}
 });
 
+let httpServerStarted = false;
+
+const startHttpServer = () => {
+	if (httpServerStarted) return;
+	httpServerStarted = true;
+
+	httpServer.listen(port, () => {
+		if (uwsAdapter) {
+			uwsAdapter.listen(wsPort, () => {
+				const options = compact([
+					app.get('env'),
+					args.login && 'login',
+					args.admin && 'admin',
+					args.standaloneadmin && '(standaloneadmin)',
+					args.tools && 'tools',
+					args.game && `game:${server.id}`,
+				]);
+
+				logger.info(`Listening on port ${port} (HTTP) and port ${wsPort} (WS) (${options.join(', ')})`);
+			});
+		} else {
+			logger.error(`uwsAdapter was not initialized. WebSocket server will not work.`);
+		}
+	});
+};
+
+const settingsStartupTimeout = setTimeout(() => {
+	if (!httpServerStarted) {
+		logger.warn('Settings did not finish loading in 10 seconds; starting HTTP server with default settings.');
+		startHttpServer();
+	}
+}, 10000);
+settingsStartupTimeout.unref();
+
 reloadSettings().then(() => {
+	clearTimeout(settingsStartupTimeout);
+
 	if (args.login || args.game) {
 		stats.startStatTracking();
 	}
@@ -430,29 +471,12 @@ reloadSettings().then(() => {
 
 	if (config.mockLogin) {
 		const { seedMockAccounts } = require('./mockLoginSeeder');
-		seedMockAccounts().catch((err: any) => console.error("Failed to seed mock accounts", err));
+		seedMockAccounts().catch((err: any) => console.error('Failed to seed mock accounts', err));
 	}
 
-	
-		
-	httpServer.listen(port, () => {
-		
-		if (uwsAdapter) {
-			
-					uwsAdapter.listen(wsPort, () => {
-				const options = compact([
-					app.get('env'),
-					args.login && 'login',
-					args.admin && 'admin',
-					args.standaloneadmin && '(standaloneadmin)',
-					args.tools && 'tools',
-					args.game && `game:${server.id}`,
-				]);
-
-				logger.info(`Listening on port ${port} (HTTP) and port ${wsPort} (WS) (${options.join(', ')})`);
-			});
-		} else {
-			logger.error(`uwsAdapter was not initialized. WebSocket server will not work.`);
-		}
-	});
+	startHttpServer();
+}).catch((error: any) => {
+	clearTimeout(settingsStartupTimeout);
+	logger.error('Failed to load settings; starting with default settings.', error);
+	startHttpServer();
 });
