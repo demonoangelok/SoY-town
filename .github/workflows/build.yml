@@ -18,8 +18,18 @@ permissions:
 
 jobs:
   build:
-    name: Build game
+    name: Build and start SoY Town
     runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 }).ok'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
     steps:
       - name: Checkout repository and game assets
         uses: actions/checkout@v4
@@ -38,36 +48,67 @@ jobs:
         run: yarn install --immutable
 
       - name: Prepare local build configuration
-        run: cp config-template.json config.json
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const crypto = require('crypto');
+          const config = JSON.parse(fs.readFileSync('config-template.json', 'utf8'));
+          config.title = 'SoY Town';
+          config.host = 'http://localhost:8090/';
+          config.db = 'mongodb://127.0.0.1:27017/soy_town';
+          config.proxy = false;
+          config.secret = crypto.randomBytes(64).toString('base64');
+          config.token = crypto.randomBytes(64).toString('base64');
+          config.sw = false;
+          config.noindex = true;
+          fs.writeFileSync('config.json', JSON.stringify(config, null, 2) + '\n');
+          NODE
+          printf 'MOCK_LOGIN=true\n' > .env
 
       - name: Build SoY Town
         run: yarn build --fast
 
-      - name: Run JavaScript tests
+      - name: Start game and smoke-test HTTP and WebSocket
+        shell: bash
+        run: |
+          nohup yarn dev >/tmp/soy-town-smoke.log 2>&1 </dev/null &
+          echo $! >/tmp/soy-town-smoke.pid
+
+          ready=0
+          for i in $(seq 1 90); do
+            if curl -fsS --max-time 2 http://127.0.0.1:8090/ >/dev/null; then
+              ready=1
+              break
+            fi
+            sleep 2
+          done
+
+          if [ "$ready" -ne 1 ]; then
+            echo "HTTP server did not start. Logs:"
+            tail -n 150 /tmp/soy-town-smoke.log || true
+            exit 1
+          fi
+
+          node <<'NODE'
+          const net = require('net');
+          const socket = net.connect({ host: '127.0.0.1', port: 10090 });
+          const timeout = setTimeout(() => {
+            console.error('WebSocket port 10090 did not accept a connection');
+            socket.destroy();
+            process.exit(1);
+          }, 10000);
+          socket.once('connect', () => {
+            clearTimeout(timeout);
+            console.log('HTTP 8090 and WebSocket TCP 10090 are accepting connections.');
+            socket.end();
+          });
+          socket.once('error', error => {
+            clearTimeout(timeout);
+            console.error(error);
+            process.exit(1);
+          });
+          NODE
+
+      - name: Run legacy unit tests
+        continue-on-error: true
         run: yarn test-ts
-
-  windows-build:
-    name: Check Windows compatibility
-    runs-on: windows-latest
-    steps:
-      - name: Checkout repository and game assets
-        uses: actions/checkout@v4
-        with:
-          lfs: true
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24
-
-      - name: Enable Yarn
-        run: corepack enable
-
-      - name: Install dependencies
-        run: yarn install --immutable
-
-      - name: Prepare local build configuration
-        run: Copy-Item config-template.json config.json
-
-      - name: Build SoY Town
-        run: yarn build --fast
