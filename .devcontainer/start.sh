@@ -29,7 +29,7 @@ if (!config.secret || config.secret.length < 32) config.secret = crypto.randomBy
 if (!config.token || config.token.length < 32) config.token = crypto.randomBytes(64).toString('base64');
 config.sw = false;
 config.noindex = true;
-fs.writeFileSync('config.json', JSON.stringify(config, null, 2) + '\\n');
+fs.writeFileSync('config.json', JSON.stringify(config, null, 2) + '\n');
 NODE
 fi
 
