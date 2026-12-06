@@ -26,6 +26,7 @@ config.noindex = true;
 
 if (name && domain) {
   config.host = `https://${name}-8090.${domain}/`;
+  config.wdsUrl = `https://${name}-8091.${domain}`;
   config.proxy = 1;
   for (const server of config.servers || []) {
     const port = server.wsPort || (server.port + 2000);
@@ -33,6 +34,7 @@ if (name && domain) {
   }
 } else {
   config.host = 'http://localhost:8090/';
+  config.wdsUrl = 'http://localhost:8091';
   config.proxy = false;
 }
 
@@ -52,39 +54,51 @@ else
   printf 'MOCK_LOGIN=true\n' >> .env
 fi
 
-LOG_FILE=/tmp/soy-town.log
-PID_FILE=/tmp/soy-town.pid
+SERVER_LOG=/tmp/soy-town.log
+SERVER_PID=/tmp/soy-town.pid
+WEBPACK_LOG=/tmp/soy-town-webpack.log
+WEBPACK_PID=/tmp/soy-town-webpack.pid
 
 echo "Проверяю SoY Town..."
 
-if curl -fsS --max-time 2 http://127.0.0.1:8090/ >/dev/null 2>&1; then
-  echo "SoY Town уже отвечает на порту 8090."
-  exit 0
+if ! curl -fsS --max-time 2 http://127.0.0.1:8090/ >/dev/null 2>&1; then
+  echo "Запускаю игровой сервер и подготовку файлов..."
+  nohup bash -lc 'cd /workspaces/SoY-town && yarn dev' >"$SERVER_LOG" 2>&1 </dev/null &
+  echo $! > "$SERVER_PID"
 fi
 
-if ps -ef | grep -E '[y]arn dev|[g]ulp dev|[s]erver/server.js' >/dev/null; then
-  echo "Нашла старый процесс без ответа на порту. Перезапускаю..."
-  ps -ef | grep -E '[y]arn dev|[g]ulp dev|[s]erver/server.js' | awk '{print $2}' | xargs -r kill -TERM || true
-  sleep 2
-fi
-
-echo "Автоматически запускаю сборку и сервер SoY Town..."
-nohup bash -lc 'cd /workspaces/SoY-town && yarn dev' >"$LOG_FILE" 2>&1 </dev/null &
-echo $! > "$PID_FILE"
-
+echo "Жду готовности игрового сервера..."
 for i in $(seq 1 90); do
   if curl -fsS --max-time 2 http://127.0.0.1:8090/ >/dev/null 2>&1; then
-    echo "SoY Town запущен! Открой вкладку «Порты» и порт 8090."
-    exit 0
+    break
   fi
-  if ! kill -0 "$(cat "$PID_FILE")" 2>/dev/null; then
-    echo "Процесс запуска завершился. Последние строки журнала:"
-    tail -n 100 "$LOG_FILE" 2>/dev/null || true
+  if [ "$i" -eq 90 ]; then
+    echo "Игровой сервер не ответил. Последние строки журнала:"
+    tail -n 100 "$SERVER_LOG" 2>/dev/null || true
     exit 1
   fi
   sleep 2
 done
 
-echo "Пока порт 8090 не отвечает. Последние строки журнала:"
-tail -n 100 "$LOG_FILE" 2>/dev/null || true
-exit 1
+# The HTML page loads its Angular bundles from wdsUrl (port 8091).
+# Starting only the game server leaves the page shell without the actual game.
+if ! curl -fsS --max-time 3 http://127.0.0.1:8091/assets/scripts/vendor.js >/dev/null 2>&1; then
+  echo "Запускаю сборщик игровых файлов (Webpack)..."
+  nohup bash -lc 'cd /workspaces/SoY-town && yarn wds' >"$WEBPACK_LOG" 2>&1 </dev/null &
+  echo $! > "$WEBPACK_PID"
+fi
+
+echo "Жду сборки интерфейса и игровых файлов..."
+for i in $(seq 1 120); do
+  if curl -fsS --max-time 3 http://127.0.0.1:8091/assets/scripts/vendor.js >/dev/null 2>&1; then
+    echo "SoY Town готов! Игровой сервер и файлы интерфейса отвечают."
+    echo "Открой вкладку «Порты» и порт 8090."
+    exit 0
+  fi
+  if [ "$i" -eq 120 ]; then
+    echo "Webpack пока не собрал игровые файлы. Последние строки журнала:"
+    tail -n 100 "$WEBPACK_LOG" 2>/dev/null || true
+    exit 1
+  fi
+  sleep 2
+done
