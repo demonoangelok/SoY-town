@@ -387,6 +387,7 @@ if (args.login) {
 	console.log('[SoY diagnostic] before authRoutes');
 	app.use('/auth', ...sessionMiddlewares(), authRoutes(
 		config.host, server, settings, liveSettings, args.local || !!config.mockLogin || DEVELOPMENT, removedDocument));
+	console.log('[SoY diagnostic] after authRoutes');
 	console.log('[SoY diagnostic] before api routes');
 	app.use('/api', ...sessionMiddlewares(), api(
 		server, settings, { version, host: config.host, debug: DEVELOPMENT, local: !!args.local }, removedDocument));
