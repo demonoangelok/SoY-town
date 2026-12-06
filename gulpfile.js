@@ -326,7 +326,8 @@ const warnAboutTscBeingDumb = cb => { console.log('You might see warnings'); cb(
 const empty = cb => cb();
 const tsTools = gulp.series(warnAboutTscBeingDumb, yarnScript('ts-tools'));
 const buildSprites = gulp.series(tsTools, sprites);
-const spritesTask = argv.sprites ? buildSprites : empty;
+// The server needs pony.bin at startup. Generate sprite assets automatically on a fresh checkout.
+const spritesTask = argv.sprites || !fs.existsSync('src/ts/generated/pony.bin') ? buildSprites : empty;
 
 const build = gulp.series(clean, setProd, common, ts, webpackProd, sw, size);
 const admin = gulp.series(clearnAdmin, setProd, sassAdmin, ts, webpackAdmin);
