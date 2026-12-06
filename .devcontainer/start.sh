@@ -23,6 +23,7 @@ if (name && domain) {
   config.host = 'http://localhost:8090/';
   config.proxy = false;
 }
+config.assetsPath = 'assets-source';
 config.db = 'mongodb://mongodb:27017/soy_town';
 config.title = 'SoY Town';
 if (!config.secret || config.secret.length < 32) config.secret = crypto.randomBytes(64).toString('base64');
