@@ -243,6 +243,7 @@ initLogSwearingAndSpamming(stats.logSwearing, stats.logSpamming);
 // Instantiate adapter reference directly to bind custom ports and capture ag-sockets `verifyClient` overrides
 let uwsAdapter: any | undefined;
 
+console.log('[SoY diagnostic] before createServerHost');
 const host = createServerHost(httpServer, {
 	path: args.standaloneadmin && !args.game ? '/admin/ws-admin' : server.path,
 	ws: {
@@ -255,13 +256,16 @@ const host = createServerHost(httpServer, {
 	errorHandler,
 });
 
+console.log('[SoY diagnostic] after createServerHost');
 let theWorld: World | undefined = undefined;
 let sent = 0, received = 0;
 let sentPackets = 0, receivedPackets = 0;
 
 if (args.game) {
+	console.log('[SoY diagnostic] entered game initialization');
 	const getSettings = () => settings.servers[server.id] || {};
 
+	console.log('[SoY diagnostic] before createServerActionsFactory');
 	const { world, createServerActions, hiding } = createServerActionsFactory(
 		server, settings, getSettings, {
 			stats: () => {
@@ -274,6 +278,7 @@ if (args.game) {
 			}
 		});
 
+	console.log('[SoY diagnostic] after createServerActionsFactory');
 	const options = {
 		...socketOptionsBase,
 		verifyClient: () => !getSettings().isServerOffline && !liveSettings.shutdown,
@@ -290,11 +295,16 @@ if (args.game) {
 		},
 	};
 
+	console.log('[SoY diagnostic] before host.socket game');
 	const gameSocket = host.socket(ServerActions, ClientActions, createServerActions as any, options);
+	console.log('[SoY diagnostic] after host.socket game');
 	const tokens = tokenService(gameSocket);
 
+	console.log('[SoY diagnostic] before start world');
 	start(world, server);
+	console.log('[SoY diagnostic] after start world; before init');
 	init(world, tokens);
+	console.log('[SoY diagnostic] after init world');
 
 	theWorld = world;
 
@@ -306,7 +316,9 @@ if (args.game) {
 const endPoints = args.admin ? createEndPoints() : undefined;
 const adminService = args.admin ? new AdminService() : undefined;
 const removedDocument = createRemovedDocument(endPoints, adminService);
+console.log('[SoY diagnostic] before createIndex');
 const index = createIndex(assetsPath, adminAssetsPath);
+console.log('[SoY diagnostic] after createIndex');
 
 if (args.admin) {
 	if (args.standaloneadmin) {
@@ -345,8 +357,10 @@ if (args.tools) {
 
 if (args.login) {
 	const socketOptions = createClientOptions(ServerActions, ClientActions, socketOptionsBase);
+	console.log('[SoY diagnostic] before index.user');
 	const userPage = index.user(
 		production, '/', 'style.css', 'bootstrap.js', 'bootstrap-es.js', socketOptions, false, !!args.local, !production);
+	console.log('[SoY diagnostic] after index.user');
 	const offlinePage = fs.readFileSync(pathTo('public', 'offline.html'), 'utf8');
 
 	const script = `${config.host}${index.getRevScript('bootstrap.js')}`;
@@ -452,7 +466,7 @@ const settingsStartupTimeout = setTimeout(() => {
 		startHttpServer();
 	}
 }, 10000);
-settingsStartupTimeout;
+settingsStartupTimeout.unref();
 
 console.log('[SoY diagnostic] starting reloadSettings');
 reloadSettings().then(() => {
