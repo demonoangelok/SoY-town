@@ -19,7 +19,9 @@ import { createSign } from './controllerUtils';
 import { signQuestion } from '../common/entities';
 
 export function start(world: World, server: ServerConfig) {
+	console.log('[SoY diagnostic] start(): reading pony.bin');
 	const data = readFileSync(pathTo('src', 'ts', 'generated', 'pony.bin'));
+	console.log(`[SoY diagnostic] start(): pony.bin loaded (${data.length} bytes)`);
 
 	normalSpriteSheet.data = {
 		width: 512,
@@ -27,10 +29,16 @@ export function start(world: World, server: ServerConfig) {
 		data: new Uint8ClampedArray(data.buffer, data.byteOffset, data.byteLength),
 	} as ImageData;
 
+	console.log('[SoY diagnostic] start(): before initializeTileHeightmaps');
 	initializeTileHeightmaps();
+	console.log('[SoY diagnostic] start(): after initializeTileHeightmaps');
 
+	console.log('[SoY diagnostic] start(): before createMainMap');
 	world.maps.push(createMainMap(world));
+	console.log('[SoY diagnostic] start(): after createMainMap');
+	console.log('[SoY diagnostic] start(): before createCaveMap');
 	world.maps.push(createCaveMap(world));
+	console.log('[SoY diagnostic] start(): after createCaveMap');
 
 	// custom map
 	if (DEVELOPMENT) { // remove `if` when you're ready to publish your map
@@ -39,7 +47,9 @@ export function start(world: World, server: ServerConfig) {
 			75, 69, 'Go to custom map', (_, client) => goToMap(world, client, 'custom'), signQuestion), world.getMainMap());
 
 		// add map to the world, go to `/src/ts/server/maps/customMap.ts` to customize your map
+		console.log('[SoY diagnostic] start(): before createCustomMap');
 		world.maps.push(createCustomMap(world));
+		console.log('[SoY diagnostic] start(): after createCustomMap');
 	}
 
 	if (world.featureFlags.test) {
@@ -73,7 +83,9 @@ export function start(world: World, server: ServerConfig) {
 	let last = Date.now();
 	let frames = 0;
 
+	console.log('[SoY diagnostic] start(): before world.initialize');
 	world.initialize(last);
+	console.log('[SoY diagnostic] start(): after world.initialize');
 
 	if (!DEVELOPMENT) {
 		create(server).info(`Server started`);
