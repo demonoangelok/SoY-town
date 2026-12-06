@@ -43,13 +43,15 @@ if curl -fsS --max-time 2 http://127.0.0.1:8090/ >/dev/null 2>&1; then
   exit 0
 fi
 
-if ps -ef | grep -E '[g]ulp dev|[s]erver/server.js' >/dev/null; then
-  echo "Процесс игры уже запущен. Проверяю его..."
-else
-  echo "Автоматически запускаю сборку и сервер SoY Town..."
-  nohup bash -lc 'cd /workspaces/SoY-town && yarn dev' >"$LOG_FILE" 2>&1 </dev/null &
-  echo $! > "$PID_FILE"
+if ps -ef | grep -E '[y]arn dev|[g]ulp dev|[s]erver/server.js' >/dev/null; then
+  echo "Нашла старый процесс без ответа на порту. Перезапускаю..."
+  ps -ef | grep -E '[y]arn dev|[g]ulp dev|[s]erver/server.js' | awk '{print $2}' | xargs -r kill -TERM || true
+  sleep 2
 fi
+
+echo "Автоматически запускаю сборку и сервер SoY Town..."
+nohup bash -lc 'cd /workspaces/SoY-town && yarn dev' >"$LOG_FILE" 2>&1 </dev/null &
+echo $! > "$PID_FILE"
 
 for i in $(seq 1 90); do
   if curl -fsS --max-time 2 http://127.0.0.1:8090/ >/dev/null 2>&1; then
