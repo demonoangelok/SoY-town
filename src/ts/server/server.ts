@@ -489,6 +489,7 @@ reloadSettings().then(() => {
 	startHttpServer();
 }).catch((error: any) => {
 	clearTimeout(settingsStartupTimeout);
-	logger.error('Failed to load settings; starting with default settings.', error);
+	logger.error('Failed to load settings; starting with default settings.');
+	logger.error(error);
 	startHttpServer();
 });
