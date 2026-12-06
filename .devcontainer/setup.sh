@@ -20,9 +20,21 @@ const config = JSON.parse(fs.readFileSync('config.json', 'utf8'));
 const name = process.env.CODESPACE_NAME;
 const domain = process.env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN;
 config.title = 'SoY Town';
-config.host = name && domain
-  ? `https://${name}-8090.${domain}/`
-  : 'http://localhost:8090/';
+
+if (name && domain) {
+  // Codespaces gives each forwarded port its own HTTPS hostname.
+  config.host = `https://${name}-8090.${domain}/`;
+  config.proxy = 1;
+
+  for (const server of config.servers || []) {
+    const wsPort = server.wsPort || (server.port + 2000);
+    server.host = `https://${name}-${wsPort}.${domain}/`;
+  }
+} else {
+  config.host = 'http://localhost:8090/';
+  config.proxy = false;
+}
+
 config.db = 'mongodb://mongodb:27017/soy_town';
 config.secret = crypto.randomBytes(64).toString('base64');
 config.token = crypto.randomBytes(64).toString('base64');
