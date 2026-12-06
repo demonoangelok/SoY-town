@@ -237,7 +237,9 @@ export function authRoutes(
 		isSuspiciousAuth: createIsSuspiciousAuth(settings),
 	};
 
-	const activeProviders = providers.filter(p => !!p.auth);
+	// In development/mock-login mode, do not initialize empty third-party OAuth strategies.
+	const activeProviders = mockLogin ? [] : providers.filter(p =>
+		!!p.auth && Object.values(p.auth).some(value => typeof value === 'string' && value.trim().length > 0));
 	console.log(`[SoY diagnostic] authRoutes: ${activeProviders.length} providers`);
 	activeProviders.forEach(({ id, strategy, auth, connectOnly, additionalOptions = {} }) => {
 		console.log(`[SoY diagnostic] authRoutes: setting up ${id}`);
