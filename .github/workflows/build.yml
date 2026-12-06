@@ -76,7 +76,7 @@ jobs:
 
           ready=0
           for i in $(seq 1 90); do
-            if curl -fsS --max-time 2 http://127.0.0.1:8090/ >/dev/null; then
+            if curl -fsS --max-time 2 http://127.0.0.1:8090/ -o /tmp/soy-town-home.html; then
               ready=1
               break
             fi
@@ -88,6 +88,20 @@ jobs:
             tail -n 150 /tmp/soy-town-smoke.log || true
             exit 1
           fi
+
+          if ! grep -qi '<pony-town-app' /tmp/soy-town-home.html; then
+            echo "The server responded, but the SoY Town app shell was not found in the page."
+            head -n 80 /tmp/soy-town-home.html
+            exit 1
+          fi
+
+          if ! grep -qi '<title>SoY Town</title>' /tmp/soy-town-home.html; then
+            echo "The page is reachable, but its title is not configured as SoY Town."
+            grep -i '<title' /tmp/soy-town-home.html || true
+            exit 1
+          fi
+
+          echo "HTTP page contains the SoY Town app shell and title."
 
           node <<'NODE'
           const net = require('net');
