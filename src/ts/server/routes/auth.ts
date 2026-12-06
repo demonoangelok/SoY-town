@@ -237,7 +237,10 @@ export function authRoutes(
 		isSuspiciousAuth: createIsSuspiciousAuth(settings),
 	};
 
-	providers.filter(p => !!p.auth).forEach(({ id, strategy, auth, connectOnly, additionalOptions = {} }) => {
+	const activeProviders = providers.filter(p => !!p.auth);
+	console.log(`[SoY diagnostic] authRoutes: ${activeProviders.length} providers`);
+	activeProviders.forEach(({ id, strategy, auth, connectOnly, additionalOptions = {} }) => {
+		console.log(`[SoY diagnostic] authRoutes: setting up ${id}`);
 		const callbackURL = `${host}auth/${id}/callback`;
 		const scope = id === 'patreon' ? ['identity', 'identity[email]'] : id === 'discord' ? ['identify', 'email'] : id === 'tiktok' ? ['user.info.basic'] : ['email'];
 		const options = {
@@ -262,6 +265,7 @@ export function authRoutes(
 			return account;
 		}
 
+		console.log(`[SoY diagnostic] authRoutes: before strategy ${id}`);
 		use(id, new strategy(options, (req, _accessToken, _refreshToken, oauthProfile, callback) => {
 			const profile = getProfile(id, oauthProfile);
 
@@ -275,6 +279,7 @@ export function authRoutes(
 				});
 		}));
 
+		console.log(`[SoY diagnostic] authRoutes: strategy ready ${id}`);
 		app.get(`/${id}`, limit(120, 3600), createHandler(server, live, id, { scope, failureRedirect }, removedDocument));
 		app.get(`/${id}/callback`, limit(120, 3600), createHandler(server, live, id, { failureRedirect }, removedDocument));
 		app.get(`/${id}/merge`, limit(120, 3600), authRequest, (req, res) => {
@@ -283,6 +288,7 @@ export function authRoutes(
 			res.redirect(`/auth/${id}`);
 		});
 	});
+	console.log('[SoY diagnostic] authRoutes: provider setup complete');
 
 	app.post('/sign-out', wrap(server, req => {
 		kickCurrentUser(req);
