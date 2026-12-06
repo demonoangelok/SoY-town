@@ -103,6 +103,27 @@ jobs:
 
           echo "HTTP page contains the SoY Town app shell and title."
 
+          # Verify the real Angular game bundle, not only the HTML shell.
+          nohup yarn wds >/tmp/soy-town-webpack-smoke.log 2>&1 </dev/null &
+          echo $! >/tmp/soy-town-webpack-smoke.pid
+
+          bundle_ready=0
+          for i in $(seq 1 120); do
+            if curl -fsS --max-time 3 http://127.0.0.1:8091/assets/scripts/vendor.js -o /dev/null; then
+              bundle_ready=1
+              break
+            fi
+            sleep 2
+          done
+
+          if [ "$bundle_ready" -ne 1 ]; then
+            echo "Webpack did not serve the game vendor bundle. Logs:"
+            tail -n 150 /tmp/soy-town-webpack-smoke.log || true
+            exit 1
+          fi
+
+          echo "Webpack is serving the browser game bundle on port 8091."
+
           node <<'NODE'
           const net = require('net');
           const socket = net.connect({ host: '127.0.0.1', port: 10090 });
