@@ -46,8 +46,10 @@ fs.writeFileSync('config.json', JSON.stringify(config, null, 2) + '\n');
 NODE
 
 # Mock accounts are only for this private development Codespace.
-if ! grep -q '^MOCK_LOGIN=true$' .env 2>/dev/null; then
-  printf 'MOCK_LOGIN=true\n' > .env
+if grep -q '^MOCK_LOGIN=' .env 2>/dev/null; then
+  sed -i 's/^MOCK_LOGIN=.*/MOCK_LOGIN=true/' .env
+else
+  printf 'MOCK_LOGIN=true\n' >> .env
 fi
 
 LOG_FILE=/tmp/soy-town.log
