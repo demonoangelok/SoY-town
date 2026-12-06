@@ -1,4 +1,4 @@
-import { readFileAsync, writeFileAsync, mkdirAsync } from 'fs';
+import * as fs from 'fs';
 import { Settings } from '../common/adminInterfaces';
 import { cloneDeep } from '../common/utils';
 import * as paths from './paths';
@@ -15,12 +15,12 @@ const settingsPath = paths.pathTo('settings', `settings.json`);
 /* istanbul ignore next */
 export async function loadSettings() {
 	try {
-		const json = await readFileAsync(settingsPath, 'utf8');
+		const json = await fs.promises.readFile(settingsPath, 'utf8');
 		return JSON.parse(json) as Settings;
 	} catch (e) {
 		if (e.code === 'ENOENT') {
 			try {
-				await mkdirAsync(paths.pathTo('settings'));
+				await fs.promises.mkdir(paths.pathTo('settings'));
 			} catch (e2) {
 				if (e2.code !== 'EEXIST') throw e;
 			}
@@ -35,7 +35,7 @@ export async function loadSettings() {
 /* istanbul ignore next */
 export async function saveSettings(settings: Settings) {
 	const json = JSON.stringify(settings, undefined, 2);
-	await writeFileAsync(settingsPath, json, 'utf8');
+	await fs.promises.writeFile(settingsPath, json, 'utf8');
 }
 
 /* istanbul ignore next */
