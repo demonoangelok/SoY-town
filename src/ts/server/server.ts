@@ -67,6 +67,8 @@ function getServiceWorker() {
 	}
 }
 
+console.log('[SoY diagnostic] server.ts imports completed; initializing server');
+
 mongoose.connection.on('connected', () => logger.info('MongoDB connected'));
 mongoose.connection.on('error', (error: any) => {
 	logger.error('MongoDB connection error');
@@ -414,6 +416,7 @@ app.use((err: any, req: any, res: express.Response, next: any) => {
 let httpServerStarted = false;
 
 const startHttpServer = () => {
+	console.log(`[SoY diagnostic] startHttpServer called; port=${port}, wsPort=${wsPort}`);
 	if (httpServerStarted) return;
 	httpServerStarted = true;
 
@@ -449,9 +452,11 @@ const settingsStartupTimeout = setTimeout(() => {
 		startHttpServer();
 	}
 }, 10000);
-settingsStartupTimeout.unref();
+settingsStartupTimeout;
 
+console.log('[SoY diagnostic] starting reloadSettings');
 reloadSettings().then(() => {
+	console.log('[SoY diagnostic] reloadSettings resolved');
 	clearTimeout(settingsStartupTimeout);
 
 	if (args.login || args.game) {
