@@ -68,7 +68,10 @@ function getServiceWorker() {
 }
 
 mongoose.connection.on('connected', () => logger.info('MongoDB connected'));
-mongoose.connection.on('error', (error: any) => logger.error('MongoDB connection error', error));
+mongoose.connection.on('error', (error: any) => {
+	logger.error('MongoDB connection error');
+	logger.error(error);
+});
 
 mongoose.connect(config.db, {
 	//reconnectTries: Number.MAX_VALUE,
@@ -78,7 +81,10 @@ mongoose.connect(config.db, {
 	useUnifiedTopology: true,
 	serverSelectionTimeoutMS: 8000,
 	connectTimeoutMS: 8000,
-}).catch((error: any) => logger.error('MongoDB initial connection failed', error));
+}).catch((error: any) => {
+	logger.error('MongoDB initial connection failed');
+	logger.error(error);
+});
 
 const MongoStore = connectMongo(expressSession);
 const app = express();
@@ -411,7 +417,13 @@ const startHttpServer = () => {
 	if (httpServerStarted) return;
 	httpServerStarted = true;
 
-	httpServer.listen(port, () => {
+	logger.info(`Starting HTTP server on port ${port} (0.0.0.0)...`);
+	httpServer.on('error', (error: any) => {
+		logger.error('HTTP server error');
+		logger.error(error);
+	});
+	httpServer.listen(port, '0.0.0.0', () => {
+		logger.info(`HTTP server is listening on port ${port}`);
 		if (uwsAdapter) {
 			uwsAdapter.listen(wsPort, () => {
 				const options = compact([
