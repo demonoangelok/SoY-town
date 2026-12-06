@@ -110,5 +110,32 @@ jobs:
           NODE
 
       - name: Run legacy unit tests
+        id: legacy-tests
         continue-on-error: true
-        run: yarn test-ts
+        shell: bash
+        run: |
+          set +e
+          yarn test-ts 2>&1 | tee /tmp/soy-town-tests.log
+          test_status=${PIPESTATUS[0]}
+          if [ "$test_status" -eq 0 ]; then
+            echo "result=passed" >> "$GITHUB_OUTPUT"
+          else
+            echo "result=failed" >> "$GITHUB_OUTPUT"
+            echo "::warning::The legacy test suite has failing tests; build and server smoke checks remain separate."
+          fi
+          exit "$test_status"
+
+      - name: Publish test summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "### SoY Town legacy test results"
+            if [ -f /tmp/soy-town-tests.log ]; then
+              grep -E '^[[:space:]]*[0-9]+ (passing|pending|failing)' /tmp/soy-town-tests.log || true
+            else
+              echo "The legacy test log was not produced."
+            fi
+            echo
+            echo "Legacy tests are reported separately from the build and HTTP/WebSocket startup checks."
+          } >> "$GITHUB_STEP_SUMMARY"
