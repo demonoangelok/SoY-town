@@ -362,6 +362,7 @@ if (args.login) {
 		production, '/', 'style.css', 'bootstrap.js', 'bootstrap-es.js', socketOptions, false, !!args.local, !production);
 	console.log('[SoY diagnostic] after index.user');
 	const offlinePage = fs.readFileSync(pathTo('public', 'offline.html'), 'utf8');
+	console.log('[SoY diagnostic] offline page loaded');
 
 	const script = `${config.host}${index.getRevScript('bootstrap.js')}`;
 	const scriptES = `${config.host}${index.getRevScript('bootstrap-es.js')}`;
@@ -381,15 +382,24 @@ if (args.login) {
 		...userPage.preload,
 	];
 
+	console.log('[SoY diagnostic] before registering static/admin routes');
 	app.use('/assets-admin', ...adminMiddlewares(), express.static(adminAssetsPath, { maxAge, etag }));
+	console.log('[SoY diagnostic] before authRoutes');
 	app.use('/auth', ...sessionMiddlewares(), authRoutes(
 		config.host, server, settings, liveSettings, args.local || !!config.mockLogin || DEVELOPMENT, removedDocument));
+	console.log('[SoY diagnostic] before api routes');
 	app.use('/api', ...sessionMiddlewares(), api(
 		server, settings, { version, host: config.host, debug: DEVELOPMENT, local: !!args.local }, removedDocument));
+	console.log('[SoY diagnostic] before api1 routes');
 	app.use('/api1', ...sessionMiddlewares(), api1(server, settings));
+	console.log('[SoY diagnostic] after api1 routes');
+	console.log('[SoY diagnostic] before api2 routes');
 	app.use('/api2', api2(settings, liveSettings, stats));
+	console.log('[SoY diagnostic] after api2 routes');
 
+	console.log('[SoY diagnostic] before createInternalLoginApi');
 	const loginApi = createInternalLoginApi(settings, liveSettings, stats, reloadSettings, removedDocument);
+	console.log('[SoY diagnostic] after createInternalLoginApi');
 	app.use('/api-internal-login', internal(config, server), wrapApi(server, loginApi));
 
 	app.get('/assets-admin/*', notFound);
@@ -399,6 +409,7 @@ if (args.login) {
 	app.get('/api1/*', notFound);
 	app.get('/api2/*', notFound);
 
+	console.log('[SoY diagnostic] before wildcard route');
 	app.get('/*', (req, res) => {
 		if (settings.isPageOffline) {
 			res.send(offlinePage);
@@ -417,6 +428,7 @@ if (args.login) {
 			stats.logRequest(req, userPage.page, '/');
 		}
 	});
+	console.log('[SoY diagnostic] after login routes');
 }
 
 app.use((err: any, req: any, res: express.Response, next: any) => {
@@ -427,6 +439,8 @@ app.use((err: any, req: any, res: express.Response, next: any) => {
 	}
 });
 
+
+console.log('[SoY diagnostic] after error middleware');
 let httpServerStarted = false;
 
 const startHttpServer = () => {
@@ -460,6 +474,8 @@ const startHttpServer = () => {
 	});
 };
 
+
+console.log('[SoY diagnostic] before settings timeout');
 const settingsStartupTimeout = setTimeout(() => {
 	if (!httpServerStarted) {
 		logger.warn('Settings did not finish loading in 10 seconds; starting HTTP server with default settings.');
