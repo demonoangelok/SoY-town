@@ -3,11 +3,14 @@
   "dockerComposeFile": "docker-compose.yml",
   "service": "app",
   "workspaceFolder": "/workspaces/SoY-town",
-  "forwardPorts": [8090, 10090],
+  "forwardPorts": [8090, 8091, 10090],
   "portsAttributes": {
     "8090": {
       "label": "SoY Town — игра",
       "onAutoForward": "openBrowser"
+    },
+    "8091": {
+      "label": "SoY Town — игровые файлы"
     },
     "10090": {
       "label": "SoY Town — WebSocket"
