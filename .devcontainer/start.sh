@@ -3,6 +3,36 @@ set -Eeuo pipefail
 
 cd /workspaces/SoY-town
 
+# Refresh Codespaces-specific HTTP/WebSocket addresses on every resume.
+if [ -f config.json ]; then
+  node <<'NODE'
+const fs = require('fs');
+const crypto = require('crypto');
+const config = JSON.parse(fs.readFileSync('config.json', 'utf8'));
+const name = process.env.CODESPACE_NAME;
+const domain = process.env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN;
+
+if (name && domain) {
+  config.host = `https://${name}-8090.${domain}/`;
+  config.proxy = 1;
+  for (const server of config.servers || []) {
+    const port = server.wsPort || (server.port + 2000);
+    server.host = `https://${name}-${port}.${domain}/`;
+  }
+} else {
+  config.host = 'http://localhost:8090/';
+  config.proxy = false;
+}
+config.db = 'mongodb://mongodb:27017/soy_town';
+config.title = 'SoY Town';
+if (!config.secret || config.secret.length < 32) config.secret = crypto.randomBytes(64).toString('base64');
+if (!config.token || config.token.length < 32) config.token = crypto.randomBytes(64).toString('base64');
+config.sw = false;
+config.noindex = true;
+fs.writeFileSync('config.json', JSON.stringify(config, null, 2) + '\\n');
+NODE
+fi
+
 LOG_FILE=/tmp/soy-town.log
 PID_FILE=/tmp/soy-town.pid
 
