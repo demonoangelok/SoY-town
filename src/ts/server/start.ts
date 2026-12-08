@@ -44,7 +44,7 @@ export function start(world: World, server: ServerConfig) {
 	if (DEVELOPMENT) { // remove `if` when you're ready to publish your map
 		// place sign that will teleport the player to your custom map
 		world.addEntity(createSign(
-			75, 69, 'Go to custom map', (_, client) => goToMap(world, client, 'custom'), signQuestion), world.getMainMap());
+			75, 69, 'исследовать мир SoY', (_, client) => goToMap(world, client, 'custom'), signQuestion), world.getMainMap());
 
 		// add map to the world, go to `/src/ts/server/maps/customMap.ts` to customize your map
 		console.log('[SoY diagnostic] start(): before createCustomMap');
