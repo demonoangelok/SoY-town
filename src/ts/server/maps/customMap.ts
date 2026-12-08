@@ -40,8 +40,6 @@ export function createCustomMap(world: World) {
 
 	// Small natural landmark around the spawn. The surrounding world stays
 	// open for building and future SoY biome development.
-	add(entities.tree1(centerX - 7, centerY - 5));
-	add(entities.tree2(centerX + 7, centerY - 5));
 	add(entities.flowerPatch1(centerX - 4, centerY + 2));
 	add(entities.flowerPatch3(centerX + 4, centerY + 2));
 	add(entities.largeLeafedBush1(centerX - 5, centerY + 6));
